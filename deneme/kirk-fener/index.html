@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kırk Fenerin Borcu</title>
+<style>
+:root {
+  --zemin: #11151b; --panel: #1a212b; --panel2: #222b37; --cizgi: #303b4a;
+  --yazi: #e9e2d2; --soluk: #97a1ae; --kehribar: #e4ab4d; --mavi: #7fbfe0; --kirmizi: #e07a66; --yesil: #8fc58a;
+}
+* { box-sizing: border-box; }
+html { background: var(--zemin); color: var(--yazi); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.5; }
+#sayfa { max-width: 720px; margin: 0 auto; padding: 0 16px 45vh; }
+
+#ust { position: sticky; top: 0; z-index: 5; background: rgba(17, 21, 27, .96); border-bottom: 1px solid var(--cizgi); margin: 0 -16px; padding: 8px 16px; }
+#ust[hidden] { display: none; }
+#ustSatir { display: flex; gap: 8px; align-items: center; }
+#ozet { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.cip { background: var(--panel2); border: 1px solid var(--cizgi); border-radius: 999px; padding: 2px 10px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cip b { font-weight: 600; }
+.cip.yarali { border-color: var(--kehribar); color: var(--kehribar); }
+.cip.bayg { border-color: var(--kirmizi); color: var(--kirmizi); }
+.cip.oldu { opacity: .5; text-decoration: line-through; }
+.cip.savas { border-color: var(--kirmizi); color: var(--kirmizi); }
+.ustBtn { background: var(--panel2); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; min-height: 36px; padding: 0 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.ustBtn:hover { border-color: var(--kehribar); }
+#durum { margin-top: 8px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--cizgi); border-radius: 8px; font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: 12.5px; line-height: 1.55; max-height: 55vh; overflow: auto; overflow-wrap: anywhere; }
+#durum .db { color: var(--kehribar); font-weight: 700; letter-spacing: .08em; margin-top: 6px; }
+#durum .db:first-child { margin-top: 0; }
+#durum .ip { color: var(--soluk); padding-left: 10px; }
+
+#akis { padding-top: 20px; }
+.blok { margin: 0 0 14px; scroll-margin-top: 110px; overflow-wrap: anywhere; }
+.anlati { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-size: 18px; line-height: 1.65; }
+.baslik { font-family: Georgia, serif; font-size: 24px; line-height: 1.25; color: var(--kehribar); margin: 34px 0 16px; text-shadow: 0 0 22px rgba(228, 171, 77, .35); text-wrap: balance; }
+.baslik:first-child { margin-top: 8px; font-size: 32px; }
+.zar { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: 13.5px; color: var(--mavi); background: var(--panel); border-left: 3px solid var(--mavi); padding: 6px 10px; border-radius: 0 6px 6px 0; }
+.sistem { font-size: 14px; color: var(--soluk); padding-left: 13px; border-left: 3px solid var(--cizgi); }
+.sistem.hata { color: var(--kirmizi); border-color: var(--kirmizi); }
+.oyuncu { color: var(--kehribar); font-size: 15px; padding: 6px 12px; margin: 18px 0 18px auto; width: fit-content; max-width: 85%; background: rgba(228, 171, 77, .09); border: 1px solid rgba(228, 171, 77, .35); border-radius: 12px 12px 2px 12px; }
+.kagit { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.kagit h3 { margin: 0 0 6px; font-size: 16px; color: var(--kehribar); font-family: Georgia, serif; }
+.kagit p { margin: 0 0 4px; color: var(--yazi); }
+
+#secim { padding: 6px 0 0; scroll-margin-top: 110px; }
+.soru { margin: 0 0 10px; font-weight: 600; }
+.secenek { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; width: 100%; text-align: left; background: var(--panel); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 10px; padding: 11px 14px; min-height: 46px; margin: 0 0 8px; font: inherit; cursor: pointer; transition: border-color .12s, background .12s; }
+.secenek:hover, .secenek:focus-visible { border-color: var(--kehribar); background: var(--panel2); outline: none; }
+.secenek:active { transform: translateY(1px); }
+.secenek small { color: var(--mavi); font-size: 12.5px; font-family: ui-monospace, Consolas, monospace; }
+.secenek.yan, .secenek.geri { background: transparent; color: var(--soluk); }
+.giris { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.giris .soru { flex: 1 1 100%; }
+.giris input { flex: 1 1 160px; min-height: 46px; background: var(--panel); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 10px; padding: 0 12px; font: inherit; }
+.giris input:focus { border-color: var(--kehribar); outline: none; }
+.giris .secenek { width: auto; margin: 0; }
+.uyari { flex: 1 1 100%; color: var(--kirmizi); margin: 0; min-height: 1.2em; font-size: 14px; }
+
+dialog { background: var(--panel); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 12px; width: min(680px, 94vw); max-height: 88vh; padding: 0; }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+#pencereUst { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--cizgi); position: sticky; top: 0; background: var(--panel); }
+#pencereBaslik { margin: 0; font-size: 18px; font-family: Georgia, serif; color: var(--kehribar); }
+#pencereGovde { padding: 14px 16px 16px; overflow: auto; }
+#pencereGovde textarea { width: 100%; background: var(--zemin); color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; margin-bottom: 8px; }
+.kural { font-size: 14px; margin: 0 0 8px; color: var(--yazi); }
+
+@media (max-width: 480px) {
+  .anlati { font-size: 17px; }
+  .baslik:first-child { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+@media (max-width: 600px) { #durum { max-height: 36vh; } }
+
+.ustBtn[hidden] { display: none; }
+
+</style>
+</head>
+<body>
+<div id="sayfa">
+  <header id="ust">
+    <div id="ustSatir">
+      <div id="ozet"></div>
+      <button class="ustBtn" id="durumBtn" type="button" aria-expanded="false" aria-controls="durum">Durum</button>
+      <button class="ustBtn" id="menuBtn" type="button">Menü</button>
+    </div>
+    <div id="durum" hidden></div>
+  </header>
+  <main id="akis" aria-live="polite"></main>
+  <section id="secim"></section>
+</div>
+<dialog id="pencere">
+  <div id="pencereUst"><h2 id="pencereBaslik"></h2><button class="ustBtn" id="pencereKapat" type="button">Kapat</button></div>
+  <div id="pencereGovde"></div>
+</dialog>
+<script>
+// Kırk Fenerin Borcu — kural verisi (beşinci sürümle uyumlu, SRD 5.1 temelli). Tarayıcıda ve Node'da çalışır.
+(function () {
+'use strict';
+const KF = globalThis.KF = globalThis.KF || {};
+
+KF.SURUM = '1.0';
+KF.MAX_SV = 2; // bu sürümde seviye sınırı
+KF.TP_ESIK = [0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000];
+
+KF.YET = { kuv: 'Kuvvet', cev: 'Çeviklik', day: 'Dayanıklılık', zek: 'Zekâ', bil: 'Bilgelik', kar: 'Karizma' };
+KF.YETK = { kuv: 'KUV', cev: 'ÇEV', day: 'DAY', zek: 'ZEK', bil: 'BİL', kar: 'KAR' };
+
+KF.BEC = {
+  atletizm: { ad: 'Atletizm', y: 'kuv' }, akrobasi: { ad: 'Akrobasi', y: 'cev' },
+  el: { ad: 'El Çabukluğu', y: 'cev' }, gizlilik: { ad: 'Gizlilik', y: 'cev' },
+  arkana: { ad: 'Arkana', y: 'zek' }, tarih: { ad: 'Tarih', y: 'zek' },
+  arastirma: { ad: 'Araştırma', y: 'zek' }, doga: { ad: 'Doğa', y: 'zek' }, din: { ad: 'Din', y: 'zek' },
+  hayvan: { ad: 'Hayvan Terbiyesi', y: 'bil' }, sezgi: { ad: 'Sezgi', y: 'bil' }, tip: { ad: 'Tıp', y: 'bil' },
+  algi: { ad: 'Algı', y: 'bil' }, hayatta: { ad: 'Hayatta Kalma', y: 'bil' },
+  aldatma: { ad: 'Aldatma', y: 'kar' }, ikna: { ad: 'İkna', y: 'kar' },
+  gosteri: { ad: 'Gösteri', y: 'kar' }, gozdagi: { ad: 'Gözdağı', y: 'kar' },
+  hirsiz_alet: { ad: 'Hırsız Aletleri', y: 'cev' }
+};
+// Yol Gösterme büyüsünün kendiliğinden eklenmediği kontroller (konuşmanın ortasında büyü yapılmaz)
+KF.SOSYAL = ['aldatma', 'ikna', 'gosteri', 'gozdagi', 'sezgi'];
+
+KF.IRK = {
+  insan: { ad: 'İnsan', art: { kuv: 1, cev: 1, day: 1, zek: 1, bil: 1, kar: 1 }, ozet: 'Her yetenek puanına +1' },
+  elf: { ad: 'Yüksek Elf', art: { cev: 2, zek: 1 }, yetkin: ['algi'], ozet: 'Çeviklik +2, Zekâ +1; Algı yetkinliği; karanlıkta görüş' },
+  cuce: { ad: 'Tepe Cücesi', art: { day: 2, bil: 1 }, ekCP: 1, ozet: 'Dayanıklılık +2, Bilgelik +1; her seviyede +1 can puanı; karanlıkta görüş' },
+  bucukluk: { ad: 'Hafifayak Buçukluk', art: { cev: 2, kar: 1 }, sansli: true, ozet: 'Çeviklik +2, Karizma +1; Şanslı (d20\'de 1 gelirse yeniden atılır)' }
+};
+
+KF.SINIF = {
+  savasci: {
+    ad: 'Savaşçı', zar: 10, on: 4, ozet: 'Ön saf. Yüksek zırh, sağlam vuruş.',
+    taban: { kuv: 15, day: 14, cev: 13, bil: 12, kar: 10, zek: 8 }, kurtulma: ['kuv', 'day'],
+    beceri: ['atletizm', 'gozdagi', 'algi', 'hayatta'], uzman: [],
+    zirh: { ad: 'Zincir zırh ve kalkan', sabit: 18 }, gizDez: true,
+    silah: { ad: 'Uzun kılıç', zar: '1d8', y: 'kuv', ek: 2, tur: 'kesici' },
+    ozellik: {
+      1: ['Dövüş Stili: Düello (tek elle tutulan silahın hasarına +2)',
+        'İkinci Nefes (bonus aksiyon: 1d10 + seviye can puanı; kısa dinlenmede yenilenir)'],
+      2: ['Hamle Dalgası (turunda bir aksiyon daha; kısa dinlenmede yenilenir)']
+    }
+  },
+  hirsiz: {
+    ad: 'Hırsız', zar: 8, on: 2, ozet: 'Gizlilik, kilit, tek ve ağır vuruş.',
+    taban: { cev: 15, day: 14, kar: 13, bil: 12, zek: 10, kuv: 8 }, kurtulma: ['cev', 'zek'],
+    beceri: ['gizlilik', 'el', 'aldatma', 'algi', 'arastirma', 'akrobasi', 'hirsiz_alet'], uzman: ['gizlilik', 'hirsiz_alet'],
+    zirh: { ad: 'Deri zırh', taban: 11 },
+    silah: { ad: 'Meç', zar: '1d8', y: 'cev', tur: 'delici' },
+    ozellik: {
+      1: ['Uzmanlık: Gizlilik ve Hırsız Aletleri (yetkinlik bonusu iki kat)',
+        'Sinsi Saldırı 1d6 (turda bir kez; saldırıda avantajın ya da ayakta bir yoldaşın varsa)'],
+      2: ['Kurnaz Hamle (bonus aksiyonla Saklan)']
+    }
+  },
+  ruhban: {
+    ad: 'Ruhban', zar: 8, on: 3, ozet: 'Şifacı ve destek. Ağır zırh, kutsal büyü.',
+    taban: { bil: 15, kuv: 14, day: 13, kar: 12, cev: 10, zek: 8 }, kurtulma: ['bil', 'kar'],
+    beceri: ['sezgi', 'din', 'tip', 'ikna'], uzman: [],
+    zirh: { ad: 'Zincir zırh ve kalkan', sabit: 18 }, gizDez: true,
+    silah: { ad: 'Gürz', zar: '1d6', y: 'kuv', tur: 'ezici' },
+    buyuY: 'bil', ufak: ['kutsal_alev'], ufakDiger: ['Yol Gösterme', 'Işık'],
+    hazir: ['kutsama', 'yaralari_iyilestir', 'sifa_sozu', 'yol_gosteren_ok'],
+    ozellik: {
+      1: ['Yaşam Alanı · Yaşamın Müridi (1. seviye ve üstü şifa büyülerine +2 + büyü seviyesi can puanı)'],
+      2: ['İlahi Kanal (kısa dinlenmede yenilenir): Ölümsüzü Kov ya da Yaşamı Koru (5 × seviye can puanı dağıtır)']
+    }
+  },
+  buyucu: {
+    ad: 'Büyücü', zar: 6, on: 1, ozet: 'Kırılgan ama savaşın gidişini değiştirir.',
+    taban: { zek: 15, cev: 14, day: 13, bil: 12, kar: 10, kuv: 8 }, kurtulma: ['zek', 'bil'],
+    beceri: ['arkana', 'tarih', 'arastirma', 'sezgi'], uzman: [],
+    zirh: { ad: 'Zırhsız', taban: 10 },
+    silah: { ad: 'Hançer', zar: '1d4', y: 'cev', tur: 'delici' },
+    buyuY: 'zek', ufak: ['ates_oku'], ufakDiger: ['Büyücü Eli', 'Işık'],
+    kitap: ['sihirli_mermi', 'uyku', 'kalkan', 'yakan_eller', 'buyucu_zirhi'], rituel: ['Büyü Sezme'],
+    ozellik: {
+      1: ['Büyü kitabı ve ritüel büyüsü (Büyü Sezme)',
+        'Arkane Tazeleme (günde bir kez, kısa dinlenmede 1 büyü yuvası geri gelir)'],
+      2: ['Büyü Okulu: Çağrışım']
+    }
+  }
+};
+
+KF.BUYU = {
+  ates_oku: { ad: 'Ateş Oku', en: 'Fire Bolt', sv: 0, tip: 'saldiri', zar: '1d10', tur: 'ateş', not: 'büyü saldırısı, 1d10 ateş' },
+  kutsal_alev: { ad: 'Kutsal Alev', en: 'Sacred Flame', sv: 0, tip: 'kurtulma', y: 'cev', zar: '1d8', tur: 'kutsal', not: 'Çeviklik kurtulma zarı, 1d8 kutsal' },
+  sihirli_mermi: { ad: 'Sihirli Mermi', en: 'Magic Missile', sv: 1, tip: 'mermi', not: 'üç mermi, her biri 1d4+1, ıskalamaz' },
+  uyku: { ad: 'Uyku', en: 'Sleep', sv: 1, tip: 'uyku', not: '5d8 can puanlık yaratığı uyutur' },
+  kalkan: { ad: 'Kalkan', en: 'Shield', sv: 1, tip: 'tepki', not: 'tepki: bir sonraki turuna kadar ZS +5' },
+  yakan_eller: { ad: 'Yakan Eller', en: 'Burning Hands', sv: 1, tip: 'alan', y: 'cev', zar: '3d6', tur: 'ateş', not: 'en çok 3 düşman, Çeviklik kurtulma, 3d6 ateş (başarıda yarım)' },
+  buyucu_zirhi: { ad: 'Büyücü Zırhı', en: 'Mage Armor', sv: 1, tip: 'zirh', not: '8 saat (bu oyunda uzun dinlenmeye kadar) ZS 13 + Çeviklik' },
+  kutsama: { ad: 'Kutsama', en: 'Bless', sv: 1, tip: 'kutsama', not: 'konsantrasyon: 3 kişinin saldırı ve kurtulma zarlarına +1d4' },
+  yaralari_iyilestir: { ad: 'Yaraları İyileştir', en: 'Cure Wounds', sv: 1, tip: 'sifa', zar: '1d8', not: 'dokunarak 1d8 + büyü değiştiricisi' },
+  sifa_sozu: { ad: 'Şifa Sözü', en: 'Healing Word', sv: 1, tip: 'sifa', zar: '1d4', bonus: true, not: 'bonus aksiyon: 1d4 + büyü değiştiricisi' },
+  yol_gosteren_ok: { ad: 'Yol Gösteren Ok', en: 'Guiding Bolt', sv: 1, tip: 'saldiri', zar: '4d6', tur: 'kutsal', isaret: true, not: 'büyü saldırısı, 4d6 kutsal; hedefe yapılan sonraki saldırı avantajlı' }
+};
+
+// Canavarlar: SRD 5.1 değerleri. cp sabit (ortalama). kurt = kurtulma zarı değiştiricileri. pa = edilgen Algı.
+KF.CANAVAR = {
+  goblin: {
+    ad: 'Goblin', zs: 15, cp: 7, ini: 2, pa: 9, tp: 50, akilli: true, moral: 'goblin',
+    kurt: { kuv: -1, cev: 2, day: 0, zek: 0, bil: -1, kar: -1 },
+    sald: [{ ad: 'Pala', b: 4, zar: '1d6+2', tur: 'kesici' }], kacis: 'sazların arasına dalıp kayboluyor.'
+  },
+  zombi: {
+    ad: 'Boğulmuş', zs: 8, cp: 22, ini: -2, pa: 8, tp: 50, olumsuz: true, direnc: true,
+    kurt: { kuv: 1, cev: -2, day: 3, zek: -4, bil: 0, kar: -3 },
+    sald: [{ ad: 'Yumruk', b: 3, zar: '1d6+1', tur: 'ezici' }]
+  },
+  haydut: {
+    ad: 'Kaçakçı', zs: 12, cp: 11, ini: 1, pa: 10, tp: 25, akilli: true, moral: 'haydut',
+    kurt: { kuv: 0, cev: 1, day: 1, zek: 0, bil: 0, kar: 0 },
+    sald: [{ ad: 'Pala', b: 3, zar: '1d6+1', tur: 'kesici' }], kacis: 'palasını atıp karanlığa kaçıyor.'
+  },
+  kabadayi: {
+    ad: 'Kasap Rüstem', zs: 11, cp: 32, ini: 0, pa: 10, tp: 100, akilli: true, moral: 'kabadayi', cok: 2, suru: true,
+    kurt: { kuv: 2, cev: 0, day: 2, zek: 0, bil: 0, kar: 0 },
+    sald: [{ ad: 'Gürz', b: 4, zar: '1d6+2', tur: 'ezici' }], kacis: 'küfrederek suya atlayıp uzaklaşıyor.'
+  }
+};
+
+KF.mod = v => Math.floor((v - 10) / 2);
+KF.isr = n => (n >= 0 ? '+' : '−') + Math.abs(n);
+KF.yb = pc => 2 + Math.floor((pc.sv - 1) / 4);
+KF.ymod = (pc, y) => KF.mod(pc.y[y]);
+KF.yetkinMi = (pc, b) => KF.SINIF[pc.sinif].beceri.includes(b) || (KF.IRK[pc.irk].yetkin || []).includes(b);
+KF.becMod = (pc, b) => KF.ymod(pc, KF.BEC[b].y) + (KF.yetkinMi(pc, b) ? KF.yb(pc) : 0) + (KF.SINIF[pc.sinif].uzman.includes(b) ? KF.yb(pc) : 0);
+KF.kurtMod = (pc, y) => KF.ymod(pc, y) + (KF.SINIF[pc.sinif].kurtulma.includes(y) ? KF.yb(pc) : 0);
+KF.zs = pc => {
+  const z = KF.SINIF[pc.sinif].zirh;
+  let v = z.sabit ? z.sabit : (pc.buyucuZirhi ? 13 : z.taban) + KF.ymod(pc, 'cev');
+  if (pc.durum && pc.durum.kalkan) v += 5;
+  return v;
+};
+KF.pasifAlgi = pc => 10 + KF.becMod(pc, 'algi');
+KF.buyuMod = pc => KF.ymod(pc, KF.SINIF[pc.sinif].buyuY);
+KF.buyuZD = pc => 8 + KF.yb(pc) + KF.buyuMod(pc);
+KF.buyuSald = pc => KF.yb(pc) + KF.buyuMod(pc);
+KF.maxYuva = pc => KF.SINIF[pc.sinif].buyuY ? (pc.sv >= 2 ? 3 : 2) : 0;
+KF.hazirBuyu = pc => {
+  const s = KF.SINIF[pc.sinif];
+  if (s.hazir) return s.hazir;
+  if (s.kitap) return s.kitap.slice(0, Math.max(1, KF.ymod(pc, 'zek') + pc.sv));
+  return [];
+};
+KF.silahSald = pc => KF.yb(pc) + KF.ymod(pc, KF.SINIF[pc.sinif].silah.y);
+KF.silahEk = pc => KF.ymod(pc, KF.SINIF[pc.sinif].silah.y) + (KF.SINIF[pc.sinif].silah.ek || 0);
+
+KF.karakterYap = function (ad, irk, sinif) {
+  const s = KF.SINIF[sinif], r = KF.IRK[irk], y = {};
+  for (const k in KF.YET) y[k] = s.taban[k] + (r.art[k] || 0);
+  const pc = {
+    pc: true, ad, irk, sinif, sv: 1, tp: 0, y, durum: {}, olumB: 0, olumK: 0, stabil: false, oldu: false,
+    buyucuZirhi: false, kons: null, cz: 1, kay: { nefes: 1, hamle: 1, kanal: 1, arkane: 1 }
+  };
+  pc.maxCp = s.zar + KF.mod(y.day) + (r.ekCP || 0);
+  pc.cp = pc.maxCp;
+  pc.yuva = KF.maxYuva(pc);
+  return pc;
+};
+
+// Karakter kâğıdı: satır dizisi döner
+KF.kagit = function (pc) {
+  const s = KF.SINIF[pc.sinif], r = KF.IRK[pc.irk], isr = KF.isr, L = [];
+  L.push(`${pc.ad} — ${r.ad} ${s.ad}, ${pc.sv}. seviye${pc.oldu ? ' (öldü)' : ''}`);
+  L.push(`Can puanı ${pc.cp}/${pc.maxCp} · Zırh Sınıfı ${KF.zs(pc)} · Yetkinlik ${isr(KF.yb(pc))} · İnisiyatif ${isr(KF.ymod(pc, 'cev'))} · Edilgen Algı ${KF.pasifAlgi(pc)} · Can Zarı ${pc.cz}/${pc.sv} (d${s.zar})`);
+  L.push(Object.keys(KF.YET).map(k => `${KF.YETK[k]} ${pc.y[k]} (${isr(KF.ymod(pc, k))})`).join(' · '));
+  L.push('Kurtulma zarları: ' + s.kurtulma.map(k => `${KF.YET[k]} ${isr(KF.kurtMod(pc, k))}`).join(', '));
+  const bl = Object.keys(KF.BEC).filter(b => KF.yetkinMi(pc, b));
+  L.push('Beceriler: ' + bl.map(b => `${KF.BEC[b].ad} ${isr(KF.becMod(pc, b))}`).join(', '));
+  L.push(`Silah: ${s.silah.ad}, saldırı ${isr(KF.silahSald(pc))}, hasar ${s.silah.zar}${isr(KF.silahEk(pc))} · Zırh: ${s.zirh.ad}${s.gizDez ? ' (Gizlilikte dezavantaj)' : ''}`);
+  if (s.buyuY) {
+    L.push(`Büyü: kurtulma ZD ${KF.buyuZD(pc)}, büyü saldırısı ${isr(KF.buyuSald(pc))}, 1. seviye yuva ${pc.yuva}/${KF.maxYuva(pc)}`);
+    L.push('Ufak büyüler: ' + s.ufak.map(b => `${KF.BUYU[b].ad} (${KF.BUYU[b].not})`).concat(s.ufakDiger).join(', '));
+    L.push('Hazır büyüler: ' + KF.hazirBuyu(pc).map(b => `${KF.BUYU[b].ad} (${KF.BUYU[b].not})`).join('; ') + (s.rituel ? ' · Ritüel: ' + s.rituel.join(', ') : ''));
+  }
+  const oz = [];
+  for (let i = 1; i <= pc.sv; i++) (s.ozellik[i] || []).forEach(x => oz.push(x));
+  L.push('Özellikler: ' + oz.join(' · '));
+  L.push(`Irk: ${r.ozet} · TP ${pc.tp}/${KF.TP_ESIK[pc.sv]}`);
+  return L;
+};
+
+KF.kodla = json => btoa(unescape(encodeURIComponent(json)));
+KF.kodCoz = kod => decodeURIComponent(escape(atob(kod.trim())));
+})();
+
+// Kırk Fenerin Borcu — oyun motoru. Arayüzden bağımsızdır: bütün giriş çıkış `io` üzerinden geçer.
+// io: soyle(metin, sinif), sec(soru, secenekler) -> indeks, sayi(etiket, min, max), metin(etiket, varsayilan),
+//     durum(veri), temizle(), kaydet(json), yukle() -> json|null
+(function () {
+'use strict';
+const KF = globalThis.KF;
+const isr = KF.isr;
+
+KF.motorKur = function (io, rnd, H) {
+  let g = null;
+  let sonPc = null;
+  let sonKayit = null, kayitTamam = true, kayitUyari = false;
+
+  const zar = y => 1 + rnd(y);
+  const de = t => { for (const p of String(t).split('\n\n')) if (p.trim()) io.soyle(p.trim(), 'anlati'); };
+  const zarYaz = t => io.soyle(t, 'zar');
+  const sis = t => io.soyle(t, 'sistem');
+  const baslik = t => io.soyle(t, 'baslik');
+  const ev = x => (typeof x === 'function' ? x(g) : x);
+  const yasayan = () => g.parti.filter(p => !p.oldu);
+  const ayakta = () => g.parti.filter(p => !p.oldu && p.cp > 0);
+  const C = e => KF.CANAVAR[e.tur];
+  const zsOf = k => (k.pc ? KF.zs(k) : C(k).zs);
+  const aktif = e => !e.oldu && !e.kacti && !e.teslim;
+  const tehdit = e => aktif(e) && !e.durum.uyuyor && !e.durum.donuk;
+  const coz = ifade => { const m = /^(\d+)d(\d+)([+-]\d+)?$/.exec(ifade); return { n: +m[1], yuz: +m[2], ek: m[3] ? +m[3] : 0 }; };
+
+  // ---------- Zarlar ----------
+  async function tekD20(k, etiket, sansliIzin = true) {
+    let v = zar(20), not = '';   // bütün zarları oyun atar (gerçek rastgele kaynak)
+    if (sansliIzin && v === 1 && k && k.pc && KF.IRK[k.irk].sansli) {
+      const y = zar(20);
+      not = ` [Şanslı: 1 yerine ${y}]`; v = y;
+    }
+    return { v, not };
+  }
+  async function d20(k, durum, etiket) {
+    const a = await tekD20(k, etiket);
+    if (!durum) return { d: a.v, yazi: `d20 (${a.v})${a.not}` };
+    const b = await tekD20(k, etiket, !a.not);   // Şanslı, aynı atışta yalnız bir d20'yi yeniler
+    const d = durum > 0 ? Math.max(a.v, b.v) : Math.min(a.v, b.v);
+    return { d, yazi: `d20 (${a.v} ve ${b.v}, ${durum > 0 ? 'avantaj' : 'dezavantaj'}: ${d})${a.not}${b.not}` };
+  }
+  async function zarlar(k, n, yuz, etiket) {
+    const a = []; for (let i = 0; i < n; i++) a.push(zar(yuz));
+    return { t: a.reduce((x, y) => x + y, 0), yazi: `${n}d${yuz} (${a.join(' + ')})` };
+  }
+
+  // ---------- Yetenek kontrolleri ----------
+  async function kontrol(pc, bec, zd, o) {
+    o = o || {};
+    const B = KF.BEC[bec], m = KF.becMod(pc, bec);
+    const av = o.av ? 1 : 0;
+    const dez = (o.dez || (bec === 'gizlilik' && KF.SINIF[pc.sinif].gizDez)) ? 1 : 0;
+    const durum = av && dez ? 0 : av ? 1 : dez ? -1 : 0;
+    const r = await d20(pc, durum, B.ad);
+    let top = r.d + m, ek = '';
+    if (o.yg !== false && g.otoYG && !KF.SOSYAL.includes(bec)) {
+      const ruh = ayakta().find(p => p.sinif === 'ruhban');
+      if (ruh) { const z = await zarlar(ruh, 1, 4, 'Yol Gösterme'); top += z.t; ek = ` + Yol Gösterme ${z.yazi}`; }
+    }
+    const ok = top >= zd;
+    zarYaz(`${pc.ad} · ${B.ad}: ${r.yazi} ${isr(m)}${ek} = ${top}, ZD ${zd} → ${ok ? 'başarılı' : 'başarısız'}`);
+    return ok;
+  }
+  async function grupKontrol(bec, zd, o) {
+    const l = ayakta(); let b = 0;
+    for (const p of l) if (await kontrol(p, bec, zd, Object.assign({}, o, { yg: false }))) b++;
+    const ok = b * 2 >= l.length;
+    if (l.length > 1) sis(`Grup kontrolü: ${b}/${l.length} başarılı → ${ok ? 'grup başarılı' : 'grup başarısız'}`);
+    return ok;
+  }
+  async function kurtulma(pc, y, zd, etiket) {
+    if (pc.cp <= 0 && (y === 'kuv' || y === 'cev')) { zarYaz(`${pc.ad} · ${KF.YET[y]} kurtulma zarı: baygın, kendiliğinden başarısız`); return false; }
+    const m = KF.kurtMod(pc, y), r = await d20(pc, y === 'cev' && pc.durum.kacinma ? 1 : 0, `${KF.YET[y]} kurtulma zarı`);
+    let top = r.d + m, ek = '';
+    if (pc.durum.kutsanmis) { const z = await zarlar(pc, 1, 4, 'Kutsama'); top += z.t; ek = ` + Kutsama ${z.yazi}`; }
+    const ok = top >= zd;
+    zarYaz(`${pc.ad} · ${KF.YET[y]} kurtulma zarı${etiket ? ' (' + etiket + ')' : ''}: ${r.yazi} ${isr(m)}${ek} = ${top}, ZD ${zd} → ${ok ? 'başarılı' : 'başarısız'}`);
+    return ok;
+  }
+  function dusKurtulma(e, y, zd) {
+    if (e.durum.uyuyor && (y === 'kuv' || y === 'cev')) { zarYaz(`${e.ad} · ${KF.YET[y]} kurtulma zarı: baygın, kendiliğinden başarısız`); return false; }
+    const d = zar(20), m = C(e).kurt[y], top = d + m, ok = top >= zd;
+    zarYaz(`${e.ad} · ${KF.YET[y]} kurtulma zarı: d20 (${d}) ${isr(m)} = ${top}, ZD ${zd} → ${ok ? 'başarılı' : 'başarısız'}`);
+    return ok;
+  }
+
+  // ---------- Can puanı ----------
+  function iyilestir(h, n) {
+    if (h.oldu) return;
+    const once = h.cp;
+    h.cp = Math.min(h.maxCp, h.cp + n);
+    if (once <= 0 && h.cp > 0) { h.stabil = false; h.olumB = 0; h.olumK = 0; }
+    sis(`${h.ad}: ${once} + ${n} = ${h.cp}/${h.maxCp} CP${once <= 0 && h.cp > 0 ? ' (bilinci yerine geliyor)' : ''}`);
+  }
+  function konsBitir(p, S) {
+    if (!p.kons) return;
+    p.kons = null; delete p.kutsamaH;
+    kutsamaYenile();
+    sis(`${p.ad} konsantrasyonunu kaybetti: Kutsama sona erdi.`);
+  }
+  // "Kutsanmış" işaretini, konsantrasyonu süren bütün ruhbanların hedef listesinden yeniden kurar
+  function kutsamaYenile() {
+    g.parti.forEach(x => { delete x.durum.kutsanmis; });
+    g.parti.forEach(c => { if (c.kons === 'kutsama' && c.kutsamaH) c.kutsamaH.forEach(i => { const x = g.parti[i]; if (x && !x.oldu) x.durum.kutsanmis = 1; }); });
+  }
+  async function hasarVer(h, n, o) {
+    o = o || {};
+    if (h.pc) {
+      if (h.oldu) return;
+      if (h.cp <= 0) {
+        if (n >= h.maxCp) { h.oldu = true; sis(`${h.ad} yerdeyken ${n} hasar aldı (azami CP ${h.maxCp}): anında ölür.`); return; }
+        const k = o.kritik ? 2 : 1;
+        h.stabil = false; h.olumK += k;
+        sis(`${h.ad} 0 CP'deyken hasar aldı: ${k} başarısız ölüm zarı (${Math.min(3, h.olumK)}/3).`);
+        if (h.olumK >= 3) { h.oldu = true; de(`${h.ad} son nefesini veriyor.`); }
+        return;
+      }
+      const once = h.cp;
+      h.cp -= n;
+      if (h.cp <= 0) {
+        const artan = -h.cp; h.cp = 0;
+        if (artan >= h.maxCp) { h.oldu = true; sis(`${h.ad}: ${once} − ${n}. Artan hasar (${artan}) azami can puanına (${h.maxCp}) ulaştı: anında ölür.`); konsBitir(h); return; }
+        h.olumB = 0; h.olumK = 0; h.stabil = false;
+        konsBitir(h);
+        const kz = h.buyucuZirhi; h.durum = {}; h.buyucuZirhi = kz;
+        kutsamaYenile();
+        sis(`${h.ad}: ${once} − ${n} = 0 CP. Bilincini kaybedip yere yığılıyor.`);
+      } else {
+        sis(`${h.ad}: ${once} − ${n} = ${h.cp}/${h.maxCp} CP`);
+        if (h.kons) {
+          const zd = Math.max(10, Math.floor(n / 2));
+          if (!(await kurtulma(h, 'day', zd, 'konsantrasyon'))) konsBitir(h);
+        }
+      }
+      return;
+    }
+    const once = h.cp;
+    h.cp -= n;
+    if (h.durum.uyuyor) { delete h.durum.uyuyor; if (h.cp > 0) sis(`${h.ad} acıyla uyanıyor.`); }
+    if (h.durum.donuk) delete h.durum.donuk;
+    if (h.cp <= 0) {
+      if (C(h).direnc && !o.kritik && o.tur !== 'kutsal') {
+        const zd = 5 + n, d = zar(20), m = C(h).kurt.day, top = d + m;
+        if (top >= zd) { h.cp = 1; zarYaz(`${h.ad} · Ölümsüz Direnci: d20 (${d}) ${isr(m)} = ${top}, ZD ${zd} → yıkılmıyor, 1 CP ile ayakta`); return; }
+        zarYaz(`${h.ad} · Ölümsüz Direnci: d20 (${d}) ${isr(m)} = ${top}, ZD ${zd} → başarısız`);
+      }
+      h.cp = 0; h.oldu = true;
+      sis(`${h.ad}: ${once} − ${n} = 0 CP. Yere seriliyor.`);
+    } else sis(`${h.ad}: ${once} − ${n} = ${h.cp}/${h.maxCp} CP`);
+  }
+  async function olumZari(p) {
+    const r = await tekD20(p, 'ölüm kurtulma zarı');
+    if (r.v === 20) {
+      p.cp = 1; p.olumB = 0; p.olumK = 0; p.stabil = false;
+      zarYaz(`${p.ad} · Ölüm kurtulma zarı: d20 (20)${r.not} → doğal 20! 1 CP ile gözlerini açıyor.`);
+      return;
+    }
+    let top = r.v, ek = '';
+    if (r.v !== 1 && p.durum.kutsanmis) { const z = await zarlar(p, 1, 4, 'Kutsama'); top += z.t; ek = ` + Kutsama ${z.yazi} = ${top}`; }
+    if (r.v === 1) p.olumK += 2; else if (top >= 10) p.olumB++; else p.olumK++;
+    zarYaz(`${p.ad} · Ölüm kurtulma zarı: d20 (${r.v})${r.not}${ek} → ${r.v === 1 ? 'doğal 1, iki başarısızlık' : top >= 10 ? 'başarı' : 'başarısızlık'} (başarı ${Math.min(3, p.olumB)}/3, başarısızlık ${Math.min(3, p.olumK)}/3)`);
+    if (p.olumK >= 3) { p.oldu = true; de(`${p.ad} son nefesini veriyor.`); }
+    else if (p.olumB >= 3) { p.stabil = true; p.olumB = 0; p.olumK = 0; sis(`${p.ad} stabil: baygın, ama artık ölüm zarı atmıyor.`); }
+  }
+  // Savaş dışında 0 CP'ye düşenler
+  async function dusenleriTopla() {
+    for (const p of g.parti) {
+      if (p.oldu || p.cp > 0) continue;
+      if (!p.stabil) {
+        if (ayakta().length) { p.stabil = true; sis(`Yoldaşları ${p.ad} için koşuyor ve kanamayı durduruyor (masa kararı: savaş dışında yoldaş varsa stabil).`); }
+        else { while (!p.oldu && !p.stabil && p.cp <= 0) await olumZari(p); }
+      }
+      if (!p.oldu && p.cp <= 0) { const s = zar(4); p.cp = 1; p.stabil = false; p.olumB = 0; p.olumK = 0; sis(`${p.ad} ${s} saat sonra 1 CP ile kendine geliyor.`); }
+    }
+    if (!yasayan().length) g.bitti = 'yenilgi';
+  }
+
+  // ---------- Hedef seçimi ----------
+  async function secHedef(liste, soru, yazi) {
+    if (!liste.length) return null;
+    if (liste.length === 1) return liste[0];
+    const k = await io.sec(soru, liste.map(yazi).concat(['← Geri']));
+    return k === liste.length ? null : liste[k];
+  }
+  const dusYazi = e => `${e.ad} (ZS ${C(e).zs}, CP ${e.cp}/${e.maxCp}${dusDurum(e).length ? ', ' + dusDurum(e).join(', ') : ''})`;
+  const pcYazi = x => `${x.ad} (CP ${x.cp}/${x.maxCp})`;
+  function dusDurum(e) {
+    const d = [];
+    if (e.oldu) d.push('yerde'); if (e.kacti) d.push('kaçtı'); if (e.teslim) d.push('teslim oldu');
+    if (e.durum.uyuyor) d.push('uyuyor'); if (e.durum.donuk) d.push('kovuldu'); if (e.durum.isaret) d.push('işaretli'); if (e.durum.surpriz) d.push('şaşkın');
+    return d;
+  }
+  function pcDurum(p) {
+    if (p.oldu) return ['öldü'];
+    const d = [];
+    if (p.cp <= 0) d.push(p.stabil ? 'baygın, stabil' : `ölüm zarları: başarı ${p.olumB}/3, başarısızlık ${p.olumK}/3`);
+    if (p.durum.gizli) d.push('gizli'); if (p.durum.kacinma) d.push('kaçınıyor'); if (p.durum.kutsanmis) d.push('kutsanmış');
+    if (p.durum.kalkan) d.push('Kalkan'); if (p.durum.surpriz) d.push('şaşkın');
+    if (p.kons) d.push('konsantrasyon: Kutsama'); if (p.buyucuZirhi) d.push('Büyücü Zırhı');
+    return d;
+  }
+  function durumVeri(S) {
+    return {
+      yer: g.yer, zaman: g.zaman, altin: g.altin,
+      envanter: (g.esya.iksir ? [`Şifa iksiri × ${g.esya.iksir}`] : []).concat(H.envanter(g)),
+      ipucu: H.ipucu(g),
+      parti: g.parti.map(p => ({
+        ad: p.ad, sv: p.sv, cp: p.cp, maxCp: p.maxCp, zs: KF.zs(p), oldu: p.oldu,
+        yuva: KF.maxYuva(p) ? `${p.yuva}/${KF.maxYuva(p)}` : null, durum: pcDurum(p), tp: p.tp, esik: KF.TP_ESIK[p.sv]
+      })),
+      savas: S ? {
+        tur: S.tur, sira: S.sira.filter(k => (k.pc ? !k.oldu : aktif(k))).map(k => k.ad),
+        dus: S.dus.map(e => ({ ad: e.ad, zs: C(e).zs, cp: e.cp, maxCp: e.maxCp, durum: dusDurum(e) }))
+      } : null
+    };
+  }
+
+  // ---------- Şifa, iksir, büyü (savaşta ve dışında) ----------
+  const yaralilar = () => g.parti.filter(x => !x.oldu && x.cp < x.maxCp);
+  async function sifaBuyusu(p, id) {
+    const B = KF.BUYU[id];
+    const h = await secHedef(yaralilar(), `${B.ad}: kime?`, pcYazi);
+    if (!h) return false;
+    p.yuva--;
+    const z = coz(B.zar), r = await zarlar(p, z.n, z.yuz, B.ad), m = KF.buyuMod(p), ek = 2 + B.sv;
+    const n = Math.max(0, r.t + m) + ek;
+    zarYaz(`${p.ad} · ${B.ad} → ${h.ad}: ${r.yazi} ${isr(m)} + Yaşamın Müridi ${ek} = ${n}`);
+    iyilestir(h, n);
+    return true;
+  }
+  async function iksirKullan(p) {
+    const h = await secHedef(yaralilar(), 'Şifa iksiri: kime?', pcYazi);
+    if (!h) return false;
+    g.esya.iksir--;
+    const r = await zarlar(p, 2, 4, 'şifa iksiri'), n = r.t + 2;
+    zarYaz(`Şifa iksiri → ${h.ad}: ${r.yazi} + 2 = ${n}`);
+    iyilestir(h, n);
+    return true;
+  }
+  const korunacak = () => g.parti.filter(x => !x.oldu && x.cp < Math.floor(x.maxCp / 2));
+  // Dağılıma oyuncu karar verir; kimseye puan verilmezse İlahi Kanal harcanmaz
+  async function yasamiKoru(p) {
+    let havuz = 5 * p.sv, verilen = 0;
+    const l = korunacak().sort((a, b) => a.cp - b.cp);
+    sis(`${p.ad} · İlahi Kanal: Yaşamı Koru. Dağıtılacak ${havuz} CP (herkes en çok azami can puanının yarısına kadar).`);
+    for (const x of l) {
+      if (havuz <= 0) break;
+      const ust = Math.min(havuz, Math.floor(x.maxCp / 2) - x.cp);
+      const n = l.length === 1 ? ust : await io.sayi(`${x.ad} (CP ${x.cp}/${x.maxCp}) kaç can puanı alsın? Kalan havuz ${havuz}`, 0, ust);
+      if (!n) continue;
+      if (!verilen) p.kay.kanal--;
+      verilen += n; havuz -= n; iyilestir(x, n);
+    }
+    if (!verilen) sis('Kimseye can puanı verilmedi; İlahi Kanal harcanmadı.');
+    return verilen > 0;
+  }
+  function partiSecenek() {
+    const O = [], ayk = ayakta(), yar = yaralilar();
+    if (!ayk.length) return O;
+    if (g.esya.iksir > 0 && yar.length) O.push({ m: `Şifa iksiri kullan (2d4+2; elde ${g.esya.iksir} tane)`, f: () => iksirKullan(ayk[0]) });
+    for (const p of ayk) {
+      if (p.sinif === 'savasci' && p.kay.nefes > 0 && p.cp < p.maxCp) O.push({ m: `${p.ad}: İkinci Nefes (1d10 ${isr(p.sv)}; kısa dinlenmede yenilenir)`, f: async () => {
+        p.kay.nefes--;
+        const r = await zarlar(p, 1, 10, 'İkinci Nefes'), n = r.t + p.sv;
+        zarYaz(`${p.ad} · İkinci Nefes: ${r.yazi} ${isr(p.sv)} = ${n}`); iyilestir(p, n);
+        return true;
+      } });
+      if (p.sinif === 'ruhban' && p.yuva > 0 && yar.length) O.push({ m: `${p.ad}: Yaraları İyileştir (yuva ${p.yuva}/${KF.maxYuva(p)})`, f: () => sifaBuyusu(p, 'yaralari_iyilestir') });
+      if (p.sinif === 'ruhban' && p.sv >= 2 && p.kay.kanal > 0 && korunacak().length) O.push({ m: `${p.ad}: İlahi Kanal, Yaşamı Koru`, f: () => yasamiKoru(p) });
+      if (p.sinif === 'buyucu' && !p.buyucuZirhi && p.yuva > 0 && KF.hazirBuyu(p).includes('buyucu_zirhi')) {
+        O.push({ m: `${p.ad}: Büyücü Zırhı (yuva ${p.yuva}/${KF.maxYuva(p)}; 8 saat, bu oyunda uzun dinlenmeye kadar ZS ${13 + KF.ymod(p, 'cev')})`, f: () => { p.yuva--; p.buyucuZirhi = true; sis(`${p.ad} Büyücü Zırhı yaptı: ZS ${KF.zs(p)}.`); return true; } });
+      }
+    }
+    return O;
+  }
+  async function partiMenu() {
+    for (;;) {
+      const O = partiSecenek();
+      if (!O.length) return;
+      const k = await io.sec('Parti', O.map(o => o.m).concat(['← Geri']));
+      if (k === O.length) return;
+      await O[k].f();
+      io.durum(durumVeri());
+    }
+  }
+
+  // ---------- Dinlenme ve seviye ----------
+  async function dinlen(tur) {
+    if (tur === 'kisa') {
+      sis('Kısa dinlenme (1 saat).');
+      for (const p of yasayan()) {
+        const hd = KF.SINIF[p.sinif].zar, con = KF.ymod(p, 'day');
+        while (p.cz > 0 && p.cp < p.maxCp) {
+          const k = await io.sec(`${p.ad}: CP ${p.cp}/${p.maxCp}, Can Zarı ${p.cz}/${p.sv} (d${hd} ${isr(con)}). Bir Can Zarı harcasın mı?`, ['Evet, harca', 'Hayır']);
+          if (k) break;
+          const r = await zarlar(p, 1, hd, 'Can Zarı'), n = Math.max(0, r.t + con);
+          p.cz--;
+          zarYaz(`${p.ad} · Can Zarı: ${r.yazi} ${isr(con)} = ${n}`);
+          iyilestir(p, n);
+        }
+        p.kay.nefes = 1; p.kay.hamle = 1; p.kay.kanal = 1;
+        if (p.sinif === 'buyucu' && p.kay.arkane > 0 && p.yuva < KF.maxYuva(p)) { p.kay.arkane = 0; p.yuva++; sis(`${p.ad} · Arkane Tazeleme: 1 büyü yuvası geri geldi (${p.yuva}/${KF.maxYuva(p)}).`); }
+      }
+    } else {
+      sis('Uzun dinlenme (8 saat).');
+      for (const p of yasayan()) {
+        p.cp = p.maxCp; p.stabil = false; p.olumB = 0; p.olumK = 0;
+        p.cz = Math.min(p.sv, p.cz + Math.max(1, Math.floor(p.sv / 2)));
+        p.yuva = KF.maxYuva(p); p.buyucuZirhi = false;
+        p.kay = { nefes: 1, hamle: 1, kanal: 1, arkane: 1 };
+      }
+      sis('Herkesin can puanı ve büyü yuvaları tazelendi; harcanmış Can Zarlarından, toplam Can Zarı sayısının yarısı kadarı (en az 1) yenilendi.');
+    }
+    io.durum(durumVeri());
+  }
+  function tpVer(n, neden) {
+    yasayan().forEach(p => { p.tp += n; });
+    sis(`Her karaktere ${n} TP${neden ? ' (' + neden + ')' : ''}.`);
+  }
+  async function seviyeKontrol() {
+    for (const p of yasayan()) {
+      if (p.sv < KF.MAX_SV && p.tp >= KF.TP_ESIK[p.sv]) {
+        const s = KF.SINIF[p.sinif], yeni = p.sv + 1, hd = s.zar, con = KF.ymod(p, 'day'), ek = KF.IRK[p.irk].ekCP || 0, ort = hd / 2 + 1;
+        baslik(`${p.ad} ${yeni}. seviyeye yükseliyor`);
+        sis(`${p.ad}: ${p.tp} TP, ${yeni}. seviye için gereken ${KF.TP_ESIK[p.sv]}.`);
+        const k = await io.sec(`${p.ad} yeni can puanı için d${hd} atsın mı, sabit ${ort} mi alsın? (Üstüne Dayanıklılık ${isr(con)}${ek ? ' ve cüce dayanıklılığı +1' : ''} eklenir.)`, [`d${hd} at`, `Sabit ${ort} al`]);
+        let z = ort, yz = `sabit ${ort}`;
+        if (k === 0) { const r = await zarlar(p, 1, hd, 'seviye can puanı'); z = r.t; yz = r.yazi; }
+        const art = Math.max(1, z + con) + ek, eskiYuva = KF.maxYuva(p);
+        p.sv = yeni; p.maxCp += art; p.cp += art; p.cz++;
+        if (KF.maxYuva(p) > eskiYuva) p.yuva += KF.maxYuva(p) - eskiYuva;
+        zarYaz(`${p.ad} · Can puanı: ${yz} ${isr(con)}${ek ? ' + 1' : ''} = +${art} → azami ${p.maxCp}`);
+        (s.ozellik[yeni] || []).forEach(x => sis('Yeni özellik: ' + x));
+        if (s.buyuY) sis(`Büyü yuvası: 1. seviye ${KF.maxYuva(p)} tane. Hazır büyüler: ${KF.hazirBuyu(p).map(b => KF.BUYU[b].ad).join(', ')}.`);
+        if (p.sinif === 'hirsiz' || p.sinif === 'savasci') sis(`Can Zarı: ${p.cz}/${p.sv}.`);
+      }
+      if (p.sv >= KF.MAX_SV && p.tp >= KF.TP_ESIK[p.sv] && !p.sinirUyari) {
+        p.sinirUyari = 1;
+        sis(`${p.ad} ${p.sv + 1}. seviye için gereken TP'ye ulaştı. Bu sürümde seviye sınırı ${KF.MAX_SV}; TP birikmeye devam ediyor.`);
+      }
+    }
+  }
+
+  // ---------- Savaş ----------
+  function hedefBul(e, S) {
+    const ayk = S.pcs.filter(p => !p.oldu && p.cp > 0);
+    const gor = ayk.filter(p => !p.durum.gizli);
+    const havuz = gor.length ? gor : ayk;
+    if (!havuz.length) return null;
+    const w = havuz.map(p => (C(e).akilli ? 2 + (p.kons ? 2 : 0) + (p.cp * 2 <= p.maxCp ? 1 : 0) : KF.SINIF[p.sinif].on));
+    let r = rnd(w.reduce((a, b) => a + b, 0));
+    for (let i = 0; i < havuz.length; i++) { if (r < w[i]) return havuz[i]; r -= w[i]; }
+    return havuz[0];
+  }
+  function moralKirik(e, S) {
+    const c = C(e);
+    if (!c.moral || !S.pcs.some(p => !p.oldu && p.cp > 0)) return false;
+    const akt = S.dus.filter(aktif), yarali = e.cp * 2 <= e.maxCp;
+    if (c.moral === 'goblin') return (S.ilk >= 2 && akt.length * 2 <= S.ilk) || (S.ilk === 1 && yarali);
+    if (c.moral === 'haydut') {
+      if (akt.some(x => x.tur === 'kabadayi')) return false;
+      return (S.ilk >= 2 && akt.length * 2 <= S.ilk) || (akt.length === 1 && yarali);
+    }
+    if (c.moral === 'kabadayi') return akt.length === 1 && e.cp * 3 <= e.maxCp;
+    return false;
+  }
+
+  // a saldıran, h hedef, s = {ad, b, zar, ek, tur, yakin, silah, sonra}
+  async function saldir(a, h, s, S, T) {
+    let av = 0, dez = 0; const ned = [];
+    if (a.durum.gizli) { av = 1; ned.push('saldıran gizli'); }
+    if (h.durum.yuzustu) { if (s.yakin) av = 1; else dez = 1; ned.push('hedef yerde'); }
+    if (h.durum.uyuyor || (h.pc && h.cp <= 0)) { av = 1; ned.push('hedef baygın'); }
+    if (h.durum.isaret) { av = 1; ned.push('Yol Gösteren Ok'); delete h.durum.isaret; }
+    if (h.durum.kacinma) { dez = 1; ned.push('hedef kaçınıyor'); }
+    if (h.pc && h.durum.gizli) { dez = 1; ned.push('hedef gizli'); }
+    if (!a.pc && C(a).suru && S.dus.some(x => x !== a && tehdit(x))) { av = 1; ned.push('Sürü Taktiği'); }
+    const durum = av && dez ? 0 : av ? 1 : dez ? -1 : 0;
+    const r = await d20(a, durum, `saldırı: ${s.ad}`);
+    delete a.durum.gizli;
+    let top = r.d + s.b, ek = '';
+    if (a.durum.kutsanmis) { const z = await zarlar(a, 1, 4, 'Kutsama'); top += z.t; ek = ` + Kutsama ${z.yazi}`; }
+    const hz = zsOf(h);
+    let kritik = r.d === 20;
+    const isabet = kritik || (r.d !== 1 && top >= hz);
+    let satir = `${a.ad} → ${h.ad} · ${s.ad}: ${r.yazi} ${isr(s.b)}${ek} = ${top}, ZS ${hz}${ned.length ? ' [' + ned.join(', ') + ']' : ''}`;
+    if (!isabet) { zarYaz(satir + (r.d === 1 ? ' → doğal 1, ıska' : ' → ıska')); return false; }
+    if (!kritik && h.pc && h.cp > 0 && !h.durum.surpriz && h.durum.tepki && h.yuva > 0 && KF.hazirBuyu(h).includes('kalkan') && top < hz + 5) {
+      zarYaz(satir + ' → isabet ediyor');
+      const k = await io.sec(`${h.ad}: tepki olarak Kalkan büyüsü yapılsın mı? (ZS +5, 1 yuva; kalan ${h.yuva})`, ['Evet, Kalkan', 'Hayır']);
+      if (k === 0) { h.yuva--; h.durum.kalkan = 1; h.durum.tepki = 0; sis(`${h.ad} Kalkan yaptı: ZS ${hz + 5}. Saldırı sekip gidiyor.`); return false; }
+      satir = null;
+    }
+    if ((h.durum.uyuyor || (h.pc && h.cp <= 0)) && s.yakin) kritik = true;
+    if (satir) zarYaz(satir + (kritik ? (r.d === 20 ? ' → doğal 20, KRİTİK VURUŞ' : ' → isabet, hedef baygın: KRİTİK VURUŞ') : ' → isabet'));
+    else if (kritik) zarYaz('Hedef baygın: kritik vuruş.');
+    const z = coz(s.zar), kat = kritik ? 2 : 1, sabit = z.ek + (s.ek || 0);
+    const d1 = await zarlar(a, z.n * kat, z.yuz, `hasar: ${s.ad}`);
+    let hasar = d1.t + sabit, hy = d1.yazi + (sabit ? ' ' + isr(sabit) : '');
+    if (a.pc && a.sinif === 'hirsiz' && s.silah && T && !T.sinsi && (durum > 0 || (durum === 0 && S.pcs.some(x => x !== a && !x.oldu && x.cp > 0)))) {
+      const sz = await zarlar(a, Math.ceil(a.sv / 2) * kat, 6, 'Sinsi Saldırı');
+      hasar += sz.t; hy += ` + Sinsi Saldırı ${sz.yazi}`; T.sinsi = true;
+    }
+    hasar = Math.max(0, hasar);
+    zarYaz(`Hasar: ${hy} = ${hasar}${s.tur ? ' ' + s.tur : ''}`);
+    await hasarVer(h, hasar, { kritik, tur: s.tur });
+    if (s.sonra) s.sonra(h);
+    return true;
+  }
+
+  async function buyuYap(p, id, S, T) {
+    const B = KF.BUYU[id], zdB = KF.buyuZD(p), sb = KF.buyuSald(p);
+    const dusA = S.dus.filter(aktif);
+    const harca = () => { if (B.sv > 0) { p.yuva--; if (B.bonus) T.bonusBuyu = true; else T.aksBuyu = true; } };
+    if (B.tip === 'saldiri') {
+      const h = await secHedef(dusA, `${B.ad}: hedef?`, dusYazi); if (!h) return false;
+      harca();
+      await saldir(p, h, { ad: B.ad, b: sb, zar: B.zar, tur: B.tur, yakin: false,
+        sonra: B.isaret ? (x => { if (aktif(x)) { x.durum.isaret = { by: p.ad, tur: S.tur + 1 }; sis(`${x.ad} ışıkla işaretlendi: ona yapılacak sonraki saldırı avantajlı.`); } }) : null }, S, T);
+      return true;
+    }
+    if (B.tip === 'kurtulma') {
+      const h = await secHedef(dusA, `${B.ad}: hedef?`, dusYazi); if (!h) return false;
+      harca();
+      sis(`${p.ad} · ${B.ad} → ${h.ad}`);
+      if (!dusKurtulma(h, B.y, zdB)) {
+        const z = coz(B.zar), r = await zarlar(p, z.n, z.yuz, B.ad);
+        zarYaz(`Hasar: ${r.yazi} = ${r.t} ${B.tur}`);
+        await hasarVer(h, r.t, { tur: B.tur });
+      }
+      return true;
+    }
+    if (B.tip === 'mermi') {
+      // Mermiler aynı anda vurur: önce üç hedef seçilir, sonra hasar çözülür
+      const secilen = [];
+      for (let i = 1; i <= 3; i++) {
+        let h = dusA[0];
+        if (dusA.length > 1) {
+          const k = await io.sec(`Sihirli Mermi ${i}/3: hedef?`, dusA.map(dusYazi).concat(['← Geri']));
+          if (k === dusA.length) return false;
+          h = dusA[k];
+        }
+        secilen.push(h);
+      }
+      harca();
+      for (let i = 1; i <= 3; i++) {
+        const h = secilen[i - 1];
+        if (h.oldu) { zarYaz(`${p.ad} · Sihirli Mermi ${i}/3 → ${h.ad}: hedef çoktan yerde, mermi boşa gidiyor`); continue; }
+        const r = await zarlar(p, 1, 4, 'Sihirli Mermi'), n = r.t + 1;
+        zarYaz(`${p.ad} · Sihirli Mermi ${i}/3 → ${h.ad}: ${r.yazi} + 1 = ${n} kuvvet (ıskalamaz)`);
+        await hasarVer(h, n, { tur: 'kuvvet' });
+      }
+      return true;
+    }
+    if (B.tip === 'uyku') {
+      harca();
+      const r = await zarlar(p, 5, 8, 'Uyku'); let havuz = r.t, say = 0;
+      zarYaz(`${p.ad} · Uyku: ${r.yazi} = ${havuz} can puanlık yaratık, en düşük can puanından başlayarak`);
+      for (const e of dusA.filter(x => !x.durum.uyuyor && !C(x).olumsuz).sort((a, b) => a.cp - b.cp)) {
+        if (e.cp > havuz) break;
+        havuz -= e.cp; e.durum.uyuyor = 10; e.durum.yuzustu = 1; say++;
+        sis(`${e.ad} (CP ${e.cp}) olduğu yere yığılıp uykuya dalıyor.`);
+      }
+      if (!say) sis('Büyü kimseyi uyutamadı (ölümsüzler uyumaz; kalan havuz yetmedi).');
+      return true;
+    }
+    if (B.tip === 'alan') {
+      let hedefler = dusA;
+      if (dusA.length > 3) {
+        hedefler = [];
+        while (hedefler.length < 3) {
+          const l = dusA.filter(x => !hedefler.includes(x));
+          const k = await io.sec(`${B.ad}: ${hedefler.length + 1}. hedef? (en çok 3)`, l.map(dusYazi).concat(hedefler.length ? [] : ['← Geri']));
+          if (k === l.length) return false;
+          hedefler.push(l[k]);
+        }
+      }
+      harca();
+      const z = coz(B.zar), r = await zarlar(p, z.n, z.yuz, B.ad);
+      zarYaz(`${p.ad} · ${B.ad}: ${r.yazi} = ${r.t} ${B.tur}`);
+      for (const h of hedefler) {
+        const ok = dusKurtulma(h, B.y, zdB), n = ok ? Math.floor(r.t / 2) : r.t;
+        await hasarVer(h, n, { tur: B.tur });
+      }
+      return true;
+    }
+    if (B.tip === 'kutsama') {
+      let l = S.pcs.filter(x => !x.oldu && x.cp > 0);
+      if (l.length > 3) {
+        const k = await io.sec('Kutsama en çok üç kişiyi kapsar. Kim dışarıda kalsın?', l.map(x => x.ad).concat(['← Geri']));
+        if (k === l.length) return false;
+        l = l.filter((x, i) => i !== k);
+      }
+      harca();
+      p.kons = 'kutsama';
+      p.kutsamaH = l.map(x => g.parti.indexOf(x)); kutsamaYenile();
+      sis(`${p.ad} · Kutsama: ${l.map(x => x.ad).join(', ')} saldırı ve kurtulma zarlarına +1d4 ekler (konsantrasyon).`);
+      return true;
+    }
+    if (B.tip === 'sifa') {
+      const ok = await sifaBuyusu(p, id);
+      if (ok) { if (B.bonus) T.bonusBuyu = true; else T.aksBuyu = true; }
+      return ok;
+    }
+    return false;
+  }
+
+  async function pcTuru(p, S) {
+    if (p.oldu) return;
+    delete p.durum.kacinma; delete p.durum.kalkan; p.durum.tepki = 1;
+    if (p.cp <= 0 && !p.stabil) await olumZari(p);
+    if (p.oldu || p.cp <= 0) return;   // doğal 20 ile 1 can puanına dönen, bu turunu oynar
+    if (p.durum.surpriz) { delete p.durum.surpriz; sis(`${p.ad} şaşkın: bu turu kaçırıyor.`); return; }
+    delete p.durum.yuzustu;
+    const cls = KF.SINIF[p.sinif], T = { aks: 1, bon: 1, sinsi: false, aksBuyu: false, bonusBuyu: false };
+    const saklan = async () => {
+      const zd = Math.max(0, ...S.dus.filter(tehdit).map(e => C(e).pa));
+      if (await kontrol(p, 'gizlilik', zd, { yg: false })) { p.durum.gizli = 1; sis(`${p.ad} gözden kayboldu: sonraki saldırısı avantajlı.`); }
+    };
+    for (;;) {
+      const dusA = S.dus.filter(aktif);
+      const olen = S.pcs.filter(x => !x.oldu && x.cp <= 0 && !x.stabil);
+      if (!S.dus.some(tehdit) && !olen.length) break;
+      const O = [];
+      const yuvaYazi = `yuva ${p.yuva}/${KF.maxYuva(p)}`;
+      if (T.aks > 0) {
+        if (dusA.length) O.push({ m: `Saldır: ${cls.silah.ad}`, e: `${isr(KF.silahSald(p))}, ${cls.silah.zar}${isr(KF.silahEk(p))}`, f: async () => {
+          const h = await secHedef(dusA, 'Hedef?', dusYazi); if (!h) return;
+          await saldir(p, h, { ad: cls.silah.ad, b: KF.silahSald(p), zar: cls.silah.zar, ek: KF.silahEk(p), tur: cls.silah.tur, yakin: true, silah: true }, S, T);
+          T.aks--;
+        } });
+        for (const id of (cls.ufak || []).concat(KF.hazirBuyu(p))) {
+          const B = KF.BUYU[id];
+          if (B.tip === 'tepki' || B.tip === 'zirh' || B.bonus) continue;
+          if (B.sv > 0 && (p.yuva <= 0 || T.bonusBuyu)) continue;
+          if (['saldiri', 'kurtulma', 'mermi', 'uyku', 'alan'].includes(B.tip) && !dusA.length) continue;
+          if (B.tip === 'kutsama' && (p.kons || !dusA.length)) continue;
+          if (B.tip === 'sifa' && !yaralilar().length) continue;
+          O.push({ m: `Büyü: ${B.ad}`, e: B.sv > 0 ? yuvaYazi : 'ufak büyü', f: async () => { if (await buyuYap(p, id, S, T)) T.aks--; } });
+        }
+        if (p.sinif === 'ruhban' && p.sv >= 2 && p.kay.kanal > 0) {
+          if (dusA.some(e => C(e).olumsuz && !e.durum.donuk)) O.push({ m: 'İlahi Kanal: Ölümsüzü Kov', f: async () => {
+            p.kay.kanal--; T.aks--;
+            sis(`${p.ad} kutsal simgesini kaldırıyor.`);
+            for (const e of dusA.filter(x => C(x).olumsuz)) if (!dusKurtulma(e, 'bil', KF.buyuZD(p))) { e.durum.donuk = 10; sis(`${e.ad} kovuldu: hasar alana kadar kaçıyor.`); }
+          } });
+          if (korunacak().length) O.push({ m: 'İlahi Kanal: Yaşamı Koru', f: async () => { if (await yasamiKoru(p)) T.aks--; } });
+        }
+        if (dusA.length) O.push({ m: 'Kaçın', e: 'sana yapılan saldırılar dezavantajlı', f: async () => { p.durum.kacinma = 1; T.aks--; sis(`${p.ad} savunmaya geçti.`); } });
+        if (dusA.some(tehdit) && !p.durum.gizli) O.push({ m: 'Saklan', e: 'Gizlilik', f: async () => { await saklan(); T.aks--; } });
+        if (g.esya.iksir > 0 && yaralilar().length) O.push({ m: `Şifa iksiri kullan (elde ${g.esya.iksir})`, f: async () => { if (await iksirKullan(p)) T.aks--; } });
+        if (olen.some(x => x !== p)) O.push({ m: 'Yaralıyı stabil et', e: 'Tıp, ZD 10', f: async () => {
+          const h = await secHedef(olen, 'Kimi?', pcYazi); if (!h) return;
+          T.aks--;
+          if (await kontrol(p, 'tip', 10, { yg: false })) { h.stabil = true; h.olumB = 0; h.olumK = 0; sis(`${h.ad} stabil: baygın, ama artık ölüm zarı atmıyor.`); }
+        } });
+        if (S.sp.kacis && dusA.some(tehdit)) O.push({ m: 'Geri çekil (bütün parti)', f: async () => { await geriCekil(S); } });
+      }
+      if (T.bon > 0) {
+        if (p.sinif === 'savasci' && p.kay.nefes > 0 && p.cp < p.maxCp) O.push({ m: 'Bonus: İkinci Nefes', e: `1d10 ${isr(p.sv)}`, f: async () => {
+          p.kay.nefes--; T.bon--;
+          const r = await zarlar(p, 1, 10, 'İkinci Nefes'), n = r.t + p.sv;
+          zarYaz(`${p.ad} · İkinci Nefes: ${r.yazi} ${isr(p.sv)} = ${n}`); iyilestir(p, n);
+        } });
+        if (KF.hazirBuyu(p).includes('sifa_sozu') && p.yuva > 0 && !T.aksBuyu && yaralilar().length) O.push({ m: 'Bonus: Şifa Sözü', e: yuvaYazi, f: async () => { if (await buyuYap(p, 'sifa_sozu', S, T)) T.bon--; } });
+        if (p.sinif === 'hirsiz' && p.sv >= 2 && dusA.some(tehdit) && !p.durum.gizli) O.push({ m: 'Bonus: Kurnaz Hamle, Saklan', e: 'Gizlilik', f: async () => { await saklan(); T.bon--; } });
+      }
+      if (T.aks === 0 && p.sinif === 'savasci' && p.sv >= 2 && p.kay.hamle > 0 && dusA.length) O.push({ m: 'Hamle Dalgası: bir aksiyon daha', f: async () => { p.kay.hamle--; T.aks++; sis(`${p.ad} Hamle Dalgası kullandı.`); } });
+      if (!O.length) break;
+      O.push({ m: T.aks > 0 ? 'Hiçbir şey yapma, turu bitir' : 'Turu bitir', bitir: true });
+      const k = await io.sec(`${p.ad} sırada (CP ${p.cp}/${p.maxCp}, ZS ${KF.zs(p)}). Ne yapıyor?`, O.map(o => ({ m: o.m, e: o.e })));
+      if (O[k].bitir) break;
+      await O[k].f();
+      io.durum(durumVeri(S));
+      if (S.kacis || p.cp <= 0) break;
+    }
+    S.dus.forEach(e => { if (e.durum.isaret && e.durum.isaret.by === p.ad && S.tur >= e.durum.isaret.tur) delete e.durum.isaret; });
+  }
+
+  async function geriCekil(S) {
+    const k = await io.sec('Bütün parti geri çekilsin mi? Uyanık her düşman birer fırsat saldırısı yapar.', ['Evet, geri çekil', 'Hayır']);
+    if (k) return;
+    de('Parti geri çekiliyor.');
+    for (const e of S.dus.filter(x => tehdit(x) && !x.durum.surpriz)) {
+      const h = hedefBul(e, S); if (!h) break;
+      const a = C(e).sald[0];
+      await saldir(e, h, { ad: a.ad + ' (fırsat saldırısı)', b: a.b, zar: a.zar, tur: a.tur, yakin: true }, S, null);
+    }
+    S.kacis = true;
+  }
+
+  async function dusmanTuru(e, S) {
+    if (!aktif(e)) return;
+    const c = C(e);
+    if (e.durum.surpriz) { delete e.durum.surpriz; sis(`${e.ad} şaşkın: bu turu kaçırıyor.`); return; }
+    if (e.durum.uyuyor) { if (--e.durum.uyuyor <= 0) { delete e.durum.uyuyor; sis(`${e.ad} uyanıyor.`); } return; }
+    if (e.durum.donuk) { if (--e.durum.donuk <= 0) delete e.durum.donuk; return; }
+    delete e.durum.yuzustu;   // uyanan düşman kendi turunda ayağa kalkar
+    if (moralKirik(e, S)) {
+      if (S.sp.teslim && S.dus.filter(aktif).length === 1) { e.teslim = true; de(`${e.ad} silahını atıp ellerini kaldırıyor: "Yeter! Teslim!"`); }
+      else { e.kacti = true; de(`${e.ad} ${c.kacis || 'arkasına bakmadan kaçıyor.'}`); }
+      return;
+    }
+    for (let i = 0; i < (c.cok || 1); i++) {
+      const h = hedefBul(e, S); if (!h) return;
+      const a = c.sald[0];
+      await saldir(e, h, { ad: a.ad, b: a.b, zar: a.zar, tur: a.tur, yakin: true }, S, null);
+    }
+  }
+
+  function savasSonuc(S) {
+    if (S.pcs.every(p => p.oldu)) return 'yenilgi';
+    const olen = S.pcs.some(p => !p.oldu && p.cp <= 0 && !p.stabil);
+    if (!S.dus.some(tehdit)) return olen ? null : 'kazan';
+    if (!S.pcs.some(p => !p.oldu && p.cp > 0)) return 'yenilgi';
+    return null;
+  }
+
+  async function savas(sp) {
+    const pcs = yasayan(), n = pcs.length, dus = [];
+    for (const [tur, adet] of sp.dusman(n)) for (let i = 1; i <= adet; i++) dus.push({ tur, ad: KF.CANAVAR[tur].ad + (adet > 1 ? ' ' + i : ''), cp: KF.CANAVAR[tur].cp, maxCp: KF.CANAVAR[tur].cp, durum: {} });
+    pcs.forEach(p => { p.durum = { tepki: 1 }; p.kons = null; delete p.kutsamaH; });
+    const S = { dus, pcs, sira: [], tur: 1, ilk: dus.length, sp, kacis: false };
+    baslik('Savaş');
+    sis('Düşmanlar: ' + dus.map(e => { const c = C(e); return `${e.ad} (ZS ${c.zs}, CP ${e.cp}, ${c.sald.map(a => `${a.ad} ${isr(a.b)}, ${a.zar}`).join('; ')}${c.cok ? ', turda ' + c.cok + ' saldırı' : ''})`; }).join(' · '));
+    for (const k of pcs.concat(dus)) {
+      k.iniM = k.pc ? KF.ymod(k, 'cev') : C(k).ini;
+      if (k.pc && k.cp <= 0) { k.ini = -99; continue; }
+      const r = await d20(k, 0, 'inisiyatif');
+      k.ini = r.d + k.iniM;
+    }
+    S.sira = pcs.concat(dus).sort((a, b) => b.ini - a.ini || b.iniM - a.iniM || (b.pc ? 1 : 0) - (a.pc ? 1 : 0));
+    zarYaz('İnisiyatif (d20 + Çeviklik): ' + S.sira.filter(k => k.ini > -99).map(k => `${k.ad} ${k.ini}`).join(' › '));
+    if (sp.surpriz === 'pc') { dus.forEach(e => { e.durum.surpriz = 1; }); sis('Düşman hazırlıksız yakalandı: ilk turda hareket edemez.'); }
+    if (sp.surpriz === 'dusman') { pcs.forEach(p => { if (p.cp > 0) p.durum.surpriz = 1; }); sis('Parti hazırlıksız yakalandı: ilk turda hareket edemez.'); }
+    let sonuc = null;
+    while (!sonuc) {
+      sis(`— ${S.tur}. tur —`);
+      for (const k of S.sira) {
+        sonuc = savasSonuc(S); if (sonuc) break;
+        io.durum(durumVeri(S));
+        if (k.pc) await pcTuru(k, S); else await dusmanTuru(k, S);
+        delete k.durum.surpriz;   // şaşkınlık, kişinin ilk sırası bitince kalkar (baygın olsa da)
+        if (S.kacis) { sonuc = S.pcs.some(p => !p.oldu && p.cp > 0) ? 'kacis' : 'yenilgi'; break; }
+      }
+      if (!sonuc) sonuc = savasSonuc(S);
+      S.tur++;
+      if (!sonuc && S.tur > 80) { S.uzadi = true; sis('Çatışma uzadı; iki taraf da yorgunluktan geri çekiliyor.'); sonuc = sp.kacis ? 'kacis' : 'kazan'; }
+    }
+    // Savaş sonu
+    g.parti.forEach(p => { const kz = p.buyucuZirhi; p.durum = {}; p.kons = null; p.buyucuZirhi = kz; delete p.kutsamaH; delete p.ini; delete p.iniM; });
+    g.f._teslim = S.dus.some(e => e.teslim) ? 1 : 0;
+    g.f._olen = S.dus.filter(e => e.oldu).length;
+    g.f._kacan = S.dus.filter(e => e.kacti).length;
+    g.f._uyuyan = S.dus.filter(e => aktif(e) && e.durum.uyuyor).length;
+    g.f._kovulan = S.dus.filter(e => aktif(e) && e.durum.donuk).length;
+    if (sonuc === 'kazan' && S.uzadi) sis('Savaş sonuçsuz bitti; TP verilmedi.');
+    else if (sonuc === 'kazan') {
+      const top = S.dus.reduce((t, e) => t + C(e).tp, 0), sag = yasayan(), pay = Math.floor(top / Math.max(1, sag.length));
+      sag.forEach(p => { p.tp += pay; });
+      sis(`Savaş bitti. Yenilen düşmanların TP toplamı ${top}, ${sag.length} karaktere eşit bölündü: kişi başı ${pay} TP.`);
+    } else if (sonuc === 'kacis') {
+      sis('Parti savaştan çekildi. Baygın olanlar taşındı; güvenli yerde yaraları sarıldı (masa kararı).');
+      g.parti.forEach(p => { if (!p.oldu && p.cp <= 0) p.stabil = true; });
+    } else if (sonuc === 'yenilgi') {
+      if (sp.yenilgi && yasayan().length) g.parti.forEach(p => { if (!p.oldu && p.cp <= 0) { p.stabil = true; } });
+      else g.bitti = 'yenilgi';
+    }
+    if (!g.bitti) await dusenleriTopla();
+    io.durum(durumVeri());
+    return sonuc;
+  }
+
+  // ---------- Hikâye: sonuç uygulama ve sahne döngüsü ----------
+  async function hikayeHasar(h) {
+    const ayk = ayakta(); if (!ayk.length) return;
+    const hedefler = h.kim === 'hepsi' ? ayk : (h.kim === 'son' && sonPc && sonPc.cp > 0 && !sonPc.oldu) ? [sonPc] : [ayk[rnd(ayk.length)]];
+    for (const p of hedefler) {
+      const z = coz(h.zar), r = await zarlar(null, z.n, z.yuz), n = r.t + z.ek;
+      zarYaz(`${h.neden || 'Hasar'} → ${p.ad}: ${r.yazi}${z.ek ? ' ' + isr(z.ek) : ''} = ${n}`);
+      await hasarVer(p, n, {});
+    }
+  }
+  async function uygula(o) {
+    if (typeof o === 'function') o = o(g);
+    if (!o) return;
+    const altinFark = o.altin ? ev(o.altin) : 0;   // set, altın hesabının okuduğu bayrağı değiştirebilir: önce hesapla
+    if (o.soyle) de(ev(o.soyle));
+    if (o.set) Object.assign(g.f, ev(o.set));
+    if (o.altin) {
+      const a = altinFark;
+      g.altin = Math.max(0, g.altin + a);
+      if (a) sis(a > 0 ? `Keseye ${a} altın girdi (toplam ${g.altin}).` : `Keseden ${-a} altın çıktı (kalan ${g.altin}).`);
+    }
+    if (o.esya) for (const k in o.esya) { g.esya[k] = (g.esya[k] || 0) + o.esya[k]; sis(`Envanter: ${H.esyaAd[k] || k} ${o.esya[k] > 0 ? '+' : ''}${o.esya[k]} (elde ${g.esya[k]}).`); }
+    if (o.hasar) await hikayeHasar(o.hasar);
+    if (o.tp) tpVer(o.tp, o.tpNeden);
+    if (o.tpBol) {
+      const sag = yasayan(), top = o.tpBol(sag.length), pay = Math.floor(top / Math.max(1, sag.length));
+      sag.forEach(p => { p.tp += pay; });
+      sis(`Karşılaşma dövüşmeden aşıldı: ${top} TP, kişi başı ${pay}.`);
+    }
+    if (o.dinlen) await dinlen(o.dinlen);
+    if (o.savas) {
+      const r = await savas(o.savas);
+      if (g.bitti) return;
+      await uygula(o.savas[r]);
+      if (g.bitti) return;
+    }
+    if (o.git) g.sahne = ev(o.git);
+    await dusenleriTopla();
+    if (!g.bitti) await seviyeKontrol();
+  }
+
+  async function zarliSecim(c) {
+    const z = c.zar, o = { av: ev(z.av), dez: ev(z.dez), yg: z.yg };
+    if (z.kim === 'grup') return grupKontrol(z.bec, z.zd, o);
+    let aday = ayakta();
+    if (z.sinif) aday = aday.filter(p => p.sinif === z.sinif);
+    if (!aday.length) return null;
+    let pc = aday[0];
+    if (aday.length > 1) {
+      const k = await io.sec('Kim deniyor?', aday.map(p => `${p.ad} (${KF.BEC[z.bec].ad} ${isr(KF.becMod(p, z.bec))})`).concat(['← Vazgeç']));
+      if (k === aday.length) return null;
+      pc = aday[k];
+    }
+    sonPc = pc;
+    return kontrol(pc, z.bec, z.zd, o);
+  }
+
+  // Kayıt yalnız sahne sınırında alınır; kayıt kodu da bu anlık görüntüden üretilir
+  function kayitAl() {
+    sonKayit = JSON.stringify(g);
+    kayitTamam = io.kaydet(sonKayit) !== false;
+    if (!kayitTamam && !kayitUyari) { kayitUyari = true; sis('Uyarı: tarayıcı kaydı saklayamıyor. Sayfa kapanırsa ilerleme kaybolur; menüden kayıt kodunu kopyalayıp sakla.'); }
+  }
+
+  async function sahneOyna() {
+    const id = g.sahne, s = H.sahne[id];
+    if (!s) throw new Error('Sahne yok: ' + id);
+    const ayni = g.onceki === id;
+    if (s.yer) g.yer = ev(s.yer);
+    if (s.zaman) g.zaman = ev(s.zaman);
+    kayitAl();
+    const ilk = !g.ziyaret[id];
+    g.ziyaret[id] = (g.ziyaret[id] || 0) + 1;
+    io.durum(durumVeri());
+    if (!ayni) {
+      if (s.baslik && ilk) baslik(s.baslik);
+      const t = (!ilk && s.kisa) ? ev(s.kisa) : ev(s.metin);
+      if (t) de(t);
+    }
+    (s.pasif || []).forEach((r, i) => {
+      const key = id + '#p' + i;
+      if (g.gorulen[key] || (r.kosul && !r.kosul(g))) return;
+      const en = ayakta().sort((a, b) => KF.pasifAlgi(b) - KF.pasifAlgi(a))[0];
+      if (!en || KF.pasifAlgi(en) < r.zd) return;
+      g.gorulen[key] = 1;
+      zarYaz(`${en.ad} · Edilgen Algı ${KF.pasifAlgi(en)}, ZD ${r.zd} → fark etti`);
+      de(r.metin);
+      if (r.set) Object.assign(g.f, r.set);
+    });
+    if (s.son) {
+      const oz = H.ozet(g);
+      if (s.ozet !== false && oz.length) { baslik('Buraya kadar olanlar'); oz.forEach(sis); }
+      if (s.sonraki) { g.sahne = s.sonraki; g.onceki = null; kayitAl(); }
+      sis(kayitTamam ? 'Oyun kaydedildi. Kayıt kodunu menüden kopyalayıp saklayabilirsin.' : 'Tarayıcı kaydı saklayamadı. İlerlemeyi korumak için menüden kayıt kodunu kopyala.');
+      await io.sec(null, ['Ana menüye dön']);
+      return 'son';
+    }
+    for (;;) {
+      const liste = [];
+      s.sec.forEach((c, i) => {
+        if (c.kosul && !c.kosul(g)) return;
+        if (c.bir && g.gorulen[id + '#' + i]) return;
+        if (c.bedel && g.altin < c.bedel) return;
+        if (c.zar && c.zar.sinif && !ayakta().some(p => p.sinif === c.zar.sinif)) return;
+        liste.push({ c, i });
+      });
+      if (!liste.length) throw new Error('Sahnede seçenek kalmadı: ' + id);
+      const ops = liste.map(({ c }) => ({
+        m: ev(c.m) + (c.bedel ? ` (${c.bedel} altın)` : ''),
+        e: c.zar ? KF.BEC[c.zar.bec].ad + (c.zar.kim === 'grup' ? ', grup' : '') : null
+      }));
+      const pm = partiSecenek().length > 0;
+      if (pm) ops.push({ m: 'Parti: şifa, iksir, büyü', yan: true });
+      const k = await io.sec(null, ops);
+      if (pm && k === liste.length) { await partiMenu(); continue; }
+      const { c, i } = liste[k];
+      let sonuc = c;
+      if (c.zar) {
+        const r = await zarliSecim(c);
+        if (r === null) continue;
+        sonuc = r ? c.ok : c.yok;
+      }
+      if (c.bedel) { g.altin -= c.bedel; sis(`Keseden ${c.bedel} altın çıktı (kalan ${g.altin}).`); }
+      if (c.bir) g.gorulen[id + '#' + i] = 1;
+      await uygula(sonuc);
+      g.onceki = id;
+      return null;
+    }
+  }
+
+  async function dongu() {
+    for (;;) {
+      if (!yasayan().length) g.bitti = 'yenilgi';
+      if (g.bitti) break;
+      if ((await sahneOyna()) === 'son') return 'son';
+    }
+    baslik('Oyun bitti');
+    de(H.yenilgi);
+    const k = await io.sec(null, ['Son kayıttan devam et', 'Ana menü']);
+    return k === 0 ? 'yukle' : 'menu';
+  }
+
+  // ---------- Kurulum, kayıt, ana menü ----------
+  function yeniDurum() {
+    return { v: 1, parti: [], f: {}, altin: 0, esya: { iksir: 0 }, sahne: H.ilk, onceki: null, yer: '', zaman: '', ziyaret: {}, gorulen: {}, kendiZar: false, otoYG: true, bitti: null };
+  }
+  // Kayıt (özellikle elle yapıştırılan kod) oyuna alınmadan önce biçimce doğrulanır
+  function gecerli(o) {
+    const nesne = x => !!x && typeof x === 'object' && !Array.isArray(x);
+    const icinde = (t, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(t, k);
+    const tam = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
+    if (!nesne(o) || o.v !== 1 || !icinde(H.sahne, o.sahne)) return false;
+    if (!Array.isArray(o.parti) || o.parti.length < 1 || o.parti.length > 4) return false;
+    if (!nesne(o.f) || !nesne(o.esya) || !nesne(o.ziyaret) || !nesne(o.gorulen) || !tam(o.altin, 0, 1e7)) return false;
+    o.esya.iksir = tam(o.esya.iksir, 0, 99) ? o.esya.iksir : 0;
+    const adlar = new Set();
+    for (const p of o.parti) {
+      if (!nesne(p) || !icinde(KF.SINIF, p.sinif) || !icinde(KF.IRK, p.irk) || !nesne(p.y) || !nesne(p.kay)) return false;
+      if (Object.keys(KF.YET).some(k => !tam(p.y[k], 1, 30))) return false;
+      if (!tam(p.sv, 1, KF.MAX_SV) || !tam(p.maxCp, 1, 999) || !tam(p.cp, 0, p.maxCp) || !tam(p.tp, 0, 1e7) || !tam(p.cz, 0, p.sv)) return false;
+      if (!tam(p.yuva, 0, KF.maxYuva(p))) return false;
+      p.pc = true; p.oldu = !!p.oldu; p.stabil = !!p.stabil; p.buyucuZirhi = !!p.buyucuZirhi; p.kons = null; p.durum = {};
+      p.olumB = tam(p.olumB, 0, 3) ? p.olumB : 0; p.olumK = tam(p.olumK, 0, 3) ? p.olumK : 0;
+      for (const k of ['nefes', 'hamle', 'kanal', 'arkane']) p.kay[k] = p.kay[k] ? 1 : 0;
+      p.ad = temizAd(p.ad, KF.SINIF[p.sinif].ad);
+      if (adlar.has(p.ad)) return false;
+      adlar.add(p.ad);
+    }
+    return true;
+  }
+  function yukle(json) {
+    try {
+      const o = JSON.parse(json);
+      if (!gecerli(o)) return false;
+      g = o; g.onceki = null; g.bitti = null;
+      g.kendiZar = false; g.otoYG = !!g.otoYG;
+      g.yer = typeof g.yer === 'string' ? g.yer.slice(0, 80) : ''; g.zaman = typeof g.zaman === 'string' ? g.zaman.slice(0, 80) : '';
+      sonKayit = JSON.stringify(g);
+      return true;
+    } catch (e) { return false; }
+  }
+  const temizAd = (t, v) => (String(t || '').replace(/[<>&"]/g, '').trim().slice(0, 20) || v);
+
+  async function kurulum() {
+    const ADLAR = ['Aras', 'Dilan', 'Toprak', 'Nehir'];
+    io.temizle();
+    baslik('Parti kurulumu');
+    const n = 1 + await io.sec('Partinde kaç karakter var?', ['1', '2', '3', '4']);
+    g = yeniDurum();
+    const irklar = Object.keys(KF.IRK), siniflar = Object.keys(KF.SINIF);
+    for (let i = 0; i < n; i++) {
+      for (;;) {
+        let ad = temizAd(await io.metin(`${i + 1}. karakterin adı?`, ADLAR[i]), ADLAR[i]);
+        for (let s = i + 1; g.parti.some(p => p.ad === ad); s++) ad = ad.replace(/ \d+$/, '').slice(0, 17) + ' ' + s;
+        const irk = irklar[await io.sec(`${ad} hangi ırktan?`, irklar.map(k => ({ m: KF.IRK[k].ad, e: KF.IRK[k].ozet })))];
+        const sinif = siniflar[await io.sec(`${ad} hangi sınıftan?`, siniflar.map(k => ({ m: KF.SINIF[k].ad, e: KF.SINIF[k].ozet })))];
+        const pc = KF.karakterYap(ad, irk, sinif);
+        io.soyle(KF.kagit(pc).join('\n'), 'kagit');
+        if ((await io.sec('Bu karakter tamam mı?', ['Tamam', 'Baştan yap'])) === 0) { g.parti.push(pc); break; }
+      }
+    }
+    if (g.parti.some(p => p.sinif === 'ruhban')) {
+      g.otoYG = (await io.sec('Ruhban, tek kişinin yaptığı ve vakit olan kontrollerde Yol Gösterme büyüsünü (+1d4) kendiliğinden yapsın mı? Konuşmalarda ve grup kontrollerinde yapılmaz.', ['Evet, yapsın', 'Hayır'])) === 0;
+    }
+    g.altin = 30 * n;
+    baslik('Parti özeti');
+    g.parti.forEach(p => io.soyle(KF.kagit(p).join('\n'), 'kagit'));
+    sis(`Ortak kese: ${g.altin} altın (kişi başı 30). Ton: klasik fantezi; sisli, tekinsiz bir bataklık kasabası.`);
+    return (await io.sec('Başlamak ister misin?', ['Başla', 'Partiyi baştan kur'])) === 0;
+  }
+
+  async function ana() {
+    for (;;) {
+      io.temizle(); io.durum(null);
+      baslik(H.ad);
+      de(H.tanitim);
+      const kayit = io.yukle();
+      const O = [];
+      if (kayit) O.push({ m: 'Kaldığın yerden devam et', k: 'devam' });
+      O.push({ m: 'Yeni oyun', k: 'yeni' }, { m: 'Kayıt kodu yapıştır', k: 'kod' }, { m: 'Kurallar ve masa kararları', k: 'kural' });
+      const k = O[await io.sec(null, O.map(o => o.m))].k;
+      if (k === 'kural') { baslik('Kurallar ve masa kararları'); H.kurallar.forEach(sis); await io.sec(null, ['Geri']); continue; }
+      if (k === 'devam' && !yukle(kayit)) { sis('Kayıt okunamadı.'); await io.sec(null, ['Geri']); continue; }
+      if (k === 'kod') {
+        const t = await io.metin('Kayıt kodunu buraya yapıştır', '');
+        let ok = false;
+        try { ok = yukle(KF.kodCoz(t)); } catch (e) { ok = false; }
+        if (!ok) { sis('Bu kod okunamadı.'); await io.sec(null, ['Geri']); continue; }
+        if (kayit && (await io.sec('Bu kod, kayıtlı oyunun yerini alacak. Devam edilsin mi?', ['Evet, kodu yükle', 'Vazgeç'])) === 1) { yukle(kayit); continue; }
+      }
+      if (k === 'yeni') {
+        if (kayit && (await io.sec('Yeni oyun, kayıtlı oyunun üzerine yazar. Emin misin?', ['Evet, yeni oyun', 'Vazgeç'])) === 1) continue;
+        let tamam = false;
+        while (!tamam) tamam = await kurulum();
+      }
+      for (;;) {
+        io.temizle();
+        const r = await dongu();
+        if (r === 'yukle' && yukle(io.yukle())) continue;
+        break;
+      }
+    }
+  }
+
+  return {
+    ana, dongu, kurulum,
+    get g() { return g; },
+    set g(v) { g = v; },
+    yeniDurum,
+    kod: () => (sonKayit == null ? null : KF.kodla(sonKayit)),
+    durumVeri: () => (g ? durumVeri() : null)
+  };
+};
+})();
+
+// Kırk Fenerin Borcu — Birinci Oturum: Sönen Fenerler
+// DİKKAT: Bu dosya oyunun bütün sürprizlerini içerir. Oynayacaksan okuma.
+(function () {
+'use strict';
+const KF = globalThis.KF;
+const S = {};
+const ayakta = g => g.parti.filter(p => !p.oldu && p.cp > 0);
+const varSinif = (g, s) => ayakta(g).some(p => p.sinif === s);
+const cok = g => ayakta(g).length > 1;
+const gun = g => !!g.f.gece_kaybi;
+const meydan = g => (gun(g) ? 'kasaba_gun' : 'kasaba');
+
+// Karşılaşma boyutları, parti büyüklüğüne (1-4) göre
+const BOGULMUS = n => [['zombi', [1, 1, 2, 2][n - 1]]];
+const KAMP = n => [['goblin', [2, 3, 3, 4][n - 1]]];
+const KAVGA = n => [['haydut', [1, 2, 2, 3][n - 1]]];
+const ARTCI = n => [['haydut', [1, 2, 2, 3][n - 1]]];
+const KULE = n => [[['haydut', 2]], [['haydut', 3]], [['kabadayi', 1], ['haydut', 1]], [['kabadayi', 1], ['haydut', 2]]][n - 1];
+const tpTop = f => n => f(n).reduce((t, [tur, adet]) => t + KF.CANAVAR[tur].tp * adet, 0);
+const kuleYazi = g => ['palalı iki adam', 'palalı üç adam', 'kasap önlüklü iri bir adam ve palalı bir yardımcısı', 'kasap önlüklü iri bir adam ve palalı iki yardımcısı'][Math.max(1, g.parti.filter(p => !p.oldu).length) - 1];
+const kuleBas = g => (g.parti.filter(p => !p.oldu).length >= 3 ? 'Kasap önlüklü iri adam' : 'Adamların yaşlısı');
+
+const ESIR = {
+  git: 'son', set: { plan: 'esir', selvi: 'kacirildi' },
+  soyle: 'Karanlık. Sonra tuz kokusu, kürek sesi ve bileklerinizde ıslak bir ip.\n\n"Kâhya diri istiyor," diyor bir ses, çok uzaktan. "Tuzlada kazma sallayacak adam lazım."\n\nKayık sisin içinde, bilmediğiniz bir yöne doğru ilerliyor.'
+};
+const ZINDAN = { dinlen: 'uzun', set: { gece_kaybi: 1, sabika: 1 }, altin: g => -Math.min(10, g.altin), git: 'zindan' };
+const yakalandi = (tur, soyle) => ({ soyle, set: tur === 'depo' ? { yakalanma: tur, depo_bitti: 1 } : { yakalanma: tur }, git: 'tutuklama' });
+
+const kuleSavas = (surpriz, sonra) => ({
+  dusman: KULE, surpriz, teslim: true,
+  kazan: g => ({ set: { kule_temiz: 1, tutsak: g.f._teslim || g.f._uyuyan ? 1 : 0 }, git: sonra, soyle: g.f._teslim ? 'Ada sessizleşiyor. Teslim olan adam mangalın yanında, elleri başının üstünde, diz çökmüş bekliyor.' : g.f._uyuyan ? 'Ada sessizleşiyor. Uyuyanı kendi kuşağıyla bağlıyorsunuz; az sonra gözünü açtığında dövüşecek hâli kalmamış.' : 'Ada sessizleşiyor. Mangalın közleri çıtırdıyor; kıyıda kayık ve yarısı yüklenmiş fıçılar duruyor.' }),
+  kacis: sonra === 'karar' ? null : {
+    set: { kule_kacti: 1, selvi: 'kacirildi' }, git: 'besinci',
+    soyle: 'Sazların arasına çekilip soluklanırken kuleden bir çığlık, ardından boğuk bir küfür duyuluyor. Az sonra kayık adadan ayrılıyor. İçinde fıçılar, kürek çeken adamlar ve elleri bağlı bir kadın var. Sis hepsini yutuyor.'
+  },
+  yenilgi: ESIR
+});
+
+// ============================ SAHNELER ============================
+
+S.giris = {
+  baslik: 'Birinci Oturum: Sönen Fenerler',
+  yer: 'Tuzyolu, Kırkfener\'e yarım saat', zaman: '1. gün, alacakaranlık',
+  metin: 'Demir Yakup\'un tuz kervanı, Sazak Bataklığı\'nı boydan boya geçen ahşap yolda gıcırdayarak ilerliyor. Bu yola Tuzyolu derler: iki yanı kara su ve saz, üstü kalas. Her yüz adımda bir direk, her direkte camlı bir fener var. Kırk tane olduklarını söylerler; yolun ucundaki kasabanın adı da oradan gelir.\n\nGüneş batmak üzere, sis sazların arasından yükseliyor. Bu saatte fenerlerin çoktan yanmış olması gerekirdi. Arka arkaya üç direk karanlık. Dördüncüdeki alev mavi; siz yanından geçerken titriyor, küçülüyor ve sönüyor. Öküzler huysuzlanıyor. Demir Yakup yere tükürüp öküzleri sopasıyla hızlandırıyor.\n\nİleride, kazıkların üstünde, Kırkfener\'in ışıkları görünüyor.',
+  kisa: 'Kervan sönmüş fenerin yanında ağır ağır ilerliyor. Kasabanın ışıkları yakın.',
+  pasif: [{ zd: 13, metin: 'Direğin dibindeki çamurda ayak izleri var: çıplak, küçük, uzun parmaklı birkaç iz ve onların üstüne basmış tek bir büyük çizme izi. Çizme izi daha taze.', set: { iz_ayak: 1 } }],
+  sec: [
+    { m: 'Sönen feneri yakından incele', bir: true, zar: { bec: 'arastirma', zd: 12 },
+      ok: { set: { iz_fitil: 1 }, tp: 10, tpNeden: 'ipucu', soyle: 'Fitil yanıp bitmemiş: keskin bir bıçakla dibinden kesilmiş. Camın içi kara, yağlı bir tortuyla sıvanmış; durgun su ve çürük kokuyor. Biri bu fenere iki kere dokunmuş: önce yağını bozmuş, sonra işini garantiye almış.' },
+      yok: { soyle: 'Cam isli ve ıslak. Hazne boş değil ama alev tutmamış. Bu ışıkta bundan fazlasını seçmek zor.' } },
+    { m: 'Demir Yakup\'a fenerleri sor', bir: true,
+      soyle: '"Bu ay üçüncü," diyor Yakup, sesini alçaltarak. "İki kervan, beşinci fenerle yedinci fenerin arasında kayboldu. Öküzüyle, arabasıyla. Lonca \'goblin\' diyor." Sopasıyla karanlık direği gösteriyor. "Ben kırk yıldır bu yoldayım. Goblin fener söndürmez. Goblin fener çalar."' },
+    { m: 'Yol kenarındaki sazlığı kolla', bir: true, zar: { bec: 'algi', zd: 12 },
+      ok: { git: 'cirt', soyle: 'Sazların arasında, yoldan on adım ötede, bir şey kıpırdamadan duruyor. Sarı iki göz. Sizi değil, sönen feneri izliyor.' },
+      yok: { soyle: 'Sazlar rüzgârda hışırdıyor. Bir yerde suya bir şey atlıyor. Başka bir şey yok; varsa da iyi saklanıyor.' } },
+    { m: 'Kervanla kasabaya yürü', git: 'kapi' }
+  ]
+};
+
+const CIRT_SAVAS = surpriz => ({
+  dusman: () => [['goblin', 1]], surpriz,
+  kazan: g => (g.f._olen
+    ? { set: { cirt: 'oldu', goblin_kan: 1, temiz_yag: 1 }, altin: 3, git: 'giris', soyle: 'Goblinin üstünden birkaç bozukluk ve mühürlü bir şişe çıkıyor. Şişenin içinde kehribar rengi, temiz fener yağı var; mumunda Fenerciler Loncası\'nın damgası duruyor.' }
+    : g.f._uyuyan
+      ? { set: { cirt: 'kacti' }, git: 'giris', soyle: 'Goblin sazların dibinde, şişesine sarılmış uyuyor. Uyandığında burada olmayacak.' }
+      : { set: { cirt: 'kacti', goblin_kan: 1 }, git: 'giris', soyle: 'Su sesi uzaklaşıyor, sonra kesiliyor. Sazlar yeniden kapanıyor.' }),
+  kacis: { set: { cirt: 'kacti' }, git: 'giris' }
+});
+
+S.cirt = {
+  yer: 'Tuzyolu kenarı, sazlık',
+  metin: 'Bir goblin. Sıska, çamura bulanmış, sırtında sazdan örülmüş bir pelerin. Göğsüne bir fener yağı şişesi bastırmış; dudakları dua eder gibi kıpırdıyor. Henüz sizi fark etmedi.',
+  sec: [
+    { m: 'Sessizce yaklaş, kaçamadan yakala', zar: { bec: 'gizlilik', zd: 9, yg: false },
+      ok: { git: 'cirt_konus', soyle: 'Bileğinden yakalandığında bir ciyaklama koparıyor, sonra şişeyi kırmamak için kaskatı kesiliyor.' },
+      yok: { set: { cirt: 'kacti' }, git: 'giris', soyle: 'Bir kalas gıcırdıyor. Goblin başını çeviriyor, gözleri büyüyor ve sazların içine dalıyor. Birkaç saniye sonra su sesi de kesiliyor.' } },
+    { m: 'Silahları indir, uzaktan seslen', zar: { bec: 'ikna', zd: 12 },
+      ok: { git: 'cirt_konus', soyle: 'Goblin kaçmak için yarı dönüyor, duruyor. Ellerinizin boş olduğunu görünce yerinde kalıyor. Titriyor, ama kalıyor.' },
+      yok: { set: { cirt: 'kacti' }, git: 'giris', soyle: '"Yok! Yok!" diye bağırıyor ve sazlara dalıyor.' } },
+    { m: 'Saldır', savas: CIRT_SAVAS('pc') },
+    { m: 'Rahat bırak, yola dön', git: 'giris' }
+  ]
+};
+
+S.cirt_konus = {
+  metin: '"Biz söndürmedik!" Sesi kısık, Ortak Dil\'i kırık dökük. "Cırt söndürmedi. Sazdiş söndürmedi. Fener mavi yanınca O nefes alıyor, sudakiler kalkıyor. Sazdiş taş evden kaçtı." Şişeyi gösteriyor. "Yağ çaldık, evet. İyi yağ. Sarı yanan. Kötü yağ, adamların yağı."',
+  sec: [
+    { m: '"O" dediği şeyin ne olduğunu sor', bir: true, set: { suskun_duydu: 1 },
+      soyle: '"Adı yok. Sazdiş \'Suskun\' der. Taş evin altında uyur. Kırk ateş yanarken uyur." Parmaklarıyla saymaya çalışıyor, iki elinin parmakları yetmiyor. "Şimdi otuz dört ateş."' },
+    { m: 'Bırak gitsin', set: { cirt: 'dost', kamp_yolu: 1 }, tp: 25, tpNeden: 'kan dökmeden çözüm', git: 'giris',
+      soyle: 'Cırt bir an inanamadan bakıyor. Sonra hızlı hızlı konuşuyor: "Beşinci direk. Dibinde üç yassı taş. Üç kere vur. Yosun Ana konuşur." Ve sazların içinde kayboluyor.' },
+    { m: 'Yağ şişesini elinden al, sonra bırak', set: { cirt: 'kustu', temiz_yag: 1 }, git: 'giris',
+      soyle: 'Şişeyi vermemek için bir an direniyor, sonra bırakıyor. Gözlerinde artık korkudan başka bir şey var. Tek kelime etmeden sazlara karışıyor.' },
+    { m: 'Saldır', savas: CIRT_SAVAS('pc') }
+  ]
+};
+
+S.kapi = {
+  yer: 'Kırkfener, Tuz Kapısı', zaman: '1. gün, akşam',
+  metin: 'Kırkfener bataklığın ortasında, kazıkların üstünde duruyor: tuz ambarları, sazdan damlar, aralarında ip köprüler. Kapının iki yanındaki fenerlerin alevi sarı ve sakin. Kervan içeri alınırken zincir zırhlı, kır saçlı bir kadın sizi baştan ayağa süzüyor: Çavuş Nurbanu.\n\n"Ayakbastı parası kervandan kesilir, sizden değil," diyor. "Tek kural var: gün battıktan sonra Tuzyolu\'na çıkılmaz. Lonca emri."',
+  sec: [
+    { m: 'Yasağın sebebini sor', bir: true, set: { selvi_duydu: 1 },
+      soyle: '"Usta Bedirhan\'a sorun, emir onun." Bir an duruyor, sesini alçaltıyor. "Fenercilerden Selvi üç gecedir yok. Aramaya adam istedim, vermediler. Bu kadarını bilin."' },
+    { m: 'Kasabaya gir', git: 'kasaba' }
+  ]
+};
+
+S.kasaba = {
+  yer: 'Kırkfener, Fener Meydanı', zaman: '1. gün, gece',
+  metin: 'Meydan dedikleri, kazıkların üstünde geniş bir iskele. Ortasında kırk kancalı demir bir ağaç duruyor; her kancada bir fenercinin yedek feneri asılı. Kancalardan altısı boş.\n\nMeydanın bir yanında, pencerelerinden ışık ve gürültü taşan Üç Turna Hanı var; karşısında pirinç levhalı Fenerciler Lonca Evi. Köşedeki aktar dükkânı henüz kepenk indirmemiş. Arkanızda Tuz Kapısı gece için kapanıyor.',
+  kisa: 'Fener Meydanı. Demir ağaçtaki fenerler rüzgârda hafifçe sallanıyor.',
+  sec: [
+    { m: 'Üç Turna Hanı\'na gir', git: 'han' },
+    { m: 'Fenerciler Lonca Evi\'ne git', git: 'lonca' },
+    { m: 'Aktar dükkânına uğra', git: 'aktar' },
+    { m: 'Tuz Kapısı\'na dön', git: 'kapi_gece' },
+    { m: 'Handa oda tut, sabaha kadar uyu (uzun dinlenme)', bedel: 2, dinlen: 'uzun', set: { gece_kaybi: 1 }, git: 'sabah',
+      soyle: 'Hatçe Ana size çatı katında, pencereleri bataklığa bakan bir oda veriyor. Gece yarısına doğru uzaktan bir bağırış duyuyorsunuz, ya da duyduğunuzu sanıyorsunuz. Sonra uyku.' }
+  ]
+};
+
+const HATCE = 'Hatçe Ana bardağı önünüze iterken kapının yanındaki oğlanı çenesiyle gösteriyor. "Çıra. Selvi\'nin kardeşi. Selvi loncanın en iyi fenercisidir; üç gece önce nöbete çıktı, dönmedi. Usta Bedirhan \'goblinler aldı\' dedi, aramaya tek adam yollamadı." Tezgâhı siliyor. "Oğlan, ablasının fenerlerini gizli gizli kendi yakıyor. Lonca duysa makasını elinden alır."\n\nSiz kalkarken ekliyor: "Tuz Beyi Karaoğuz bu yıl loncanın yağını ucuza bağladı. O gün bugündür fenerler mavi yanıyor. Ben hancıyım, gerisini bilmem."';
+
+S.han = {
+  yer: 'Üç Turna Hanı',
+  metin: g => 'İçerisi sıcak, dumanlı ve kalabalık. Tavandaki kirişe üç turna oyulmuş; tuzcular, sandalcılar ve Yakup\'un kervancıları uzun masalara doluşmuş. Tezgâhın arkasında kolları sıvalı, iri yarı bir kadın bardak dolduruyor: Hatçe Ana.\n\n' + (gun(g)
+    ? 'Kapının yanında, on bir yaşında ya var ya yok bir oğlan tek başına oturuyor; kucağında boyuna göre fazla uzun bir fitil makası var. Dipteki masa bu sabah boş.'
+    : 'İki şey göze batıyor. Kapının yanında, on bir yaşında ya var ya yok bir oğlan tek başına oturuyor; kucağında boyuna göre fazla uzun bir fitil makası var. Ve en dipteki masada tilki suratlı bir adam, üç aşık kemiğini avucunda şıkırdatıp yeni gelenlere gülümsüyor.'),
+  kisa: g => (gun(g) ? 'Han sabah sessizliğinde. Hatçe Ana tezgâhta; dipteki masa boş.' : 'Han kalabalık ve gürültülü. Hatçe Ana tezgâhta.'),
+  sec: [
+    { m: 'Hatçe Ana\'yla konuş', bir: true, set: { selvi_duydu: 1, karaoguz_duydu: 1, cira_kim: 1 }, soyle: HATCE },
+    { m: 'Kapının yanındaki oğlanın masasına otur', kosul: g => !g.f.cira_guven, git: 'han_cira' },
+    { m: 'Tilki suratlı adamın masasına git', kosul: g => !g.f.remzi_bitti && !gun(g), git: 'han_remzi' },
+    { m: 'Meydana çık', git: meydan }
+  ]
+};
+
+const CIRA_OK = {
+  set: { cira_guven: 1, anahtar: 1, temiz_yag: 1, selvi_duydu: 1 }, tp: 50, tpNeden: 'Çıra\'nın güveni', git: 'han',
+  soyle: 'Çıra uzun süre susuyor. Sonra fısıldıyor: "Abla dedi ki: \'Yağ bozuk, Çıra. Yedinci Fener\'e gidiyorum, eski yağ orada duruyor. Kimseye söyleme.\' O geceden beri dönmedi."\n\nBoynundaki ipi çıkarıyor: ucunda paslı bir demir anahtar. "Kulenin su kapısı. Abla yedeğini bana bırakır." Cebinden küçük bir şişe de çıkarıp masaya koyuyor; içindeki yağ kehribar rengi. "Fener sönerse bununla yakın. Bu yanarken onlar yola çıkmıyor."'
+};
+
+S.han_cira = {
+  metin: 'Oğlan, siz oturunca makasını kendine çekiyor. Tırnaklarının içi is. Gözü bir sizde, bir kapının üstündeki lonca damgasında.',
+  sec: [
+    { m: g => (g.f.cira_kim ? 'Ablasını sor' : 'Kimi beklediğini sor'), bir: true, zar: { bec: 'ikna', zd: 12, av: g => !!g.f.iz_fitil },
+      ok: CIRA_OK,
+      yok: { soyle: '"Ben bir şey bilmiyorum," diyor Çıra ve dudaklarını birbirine bastırıyor.' } },
+    { m: 'Önüne sıcak bir çorba söyle, acele etme', bedel: 1, ...CIRA_OK,
+      soyle: 'Çorba geliyor. Oğlan önce dokunmuyor, sonra kaşığı iki eliyle tutup hepsini bitiriyor. Siz bir şey sormuyorsunuz.\n\n' + CIRA_OK.soyle },
+    { m: 'Çocuğu tart: neden korkuyor?', bir: true, zar: { bec: 'sezgi', zd: 10 },
+      ok: { soyle: 'Sizden korkmuyor. Loncadan korkuyor: kapı her açıldığında damgaya bakıyor. Bir şey de saklıyor; eli ikide bir boynundaki ipe gidiyor.' },
+      yok: { soyle: 'Korkmuş bir çocuk. Neden korktuğunu yüzünden çıkarmak zor.' } },
+    { m: 'Masadan kalk', git: 'han' }
+  ]
+};
+
+const REMZI_BILGI = '\n\nRemzi sesini alçaltıyor: "Karanlık yol, gümrüksüz tuz. Fener söndükçe ekmeğim büyüyor, yalan yok. Ama söndüren ben değilim. Biri bize para veriyor: mühürlü fıçıları gece Yedinci Fener\'e taşıyoruz, kuledekileri geri getiriyoruz. Kuledekiler parola sorar: \'tuz ve sükût\'." Omuz silkiyor. "Parayı kimin verdiğini sorma. Kesenin ağzında tuzla damgası vardı, o kadar."';
+const remziOk = (soyle, ek) => Object.assign({ set: { remzi_bitti: 1, parola: 1 }, tp: 25, tpNeden: 'kaçakçıların sırrı', git: 'han', soyle: soyle + REMZI_BILGI }, ek || {});
+const KAVGA_SAVAS = {
+  dusman: KAVGA,
+  kazan: { set: { remzi_bitti: 1, yakalanma: 'kavga' }, git: 'tutuklama', soyle: 'Remzi kavganın ortasında arka kapıdan sıvışmış. Devrilmiş masaların arasında soluklanırken hanın kapısı ardına kadar açılıyor.' },
+  yenilgi: Object.assign({}, ZINDAN, { soyle: 'Son gördüğünüz şey, üstünüze eğilen Hatçe Ana\'nın yüzü oluyor. "Çavuş\'u çağırın," diyor biri.' })
+};
+
+S.han_remzi = {
+  metin: '"Tilki Remzi," diyor adam; kendini tanıtırken aşıkları masaya yuvarlıyor. Arkasındaki duvara yaslanmış palalı adamlar sizi süzüyor. "Yabancının parası tatlı olur. Bir el atar mıyız? Beş altın."',
+  sec: [
+    { m: 'Otur, dürüst oyna ve hilesini yakalamaya çalış', bedel: 5, zar: { bec: 'sezgi', zd: 13 },
+      ok: remziOk('Üçüncü atışta bileğini yakalıyorsunuz: aşıklardan biri kurşunlu. Remzi bir an donuyor, sonra kahkahayı basıyor. "Gözün açıkmış." Bahsinizi ikiye katlayıp önünüze sürüyor.', { altin: 10 }),
+      yok: { soyle: 'Aşıklar üç kere onun istediği gibi düşüyor. Beş altınınız masanın öbür yanına geçiyor. "Kısmet," diyor Remzi.' } },
+    { m: 'Otur ve sen de hile yap', bedel: 5, zar: { bec: 'el', zd: 14, yg: false },
+      ok: remziOk('Aşığı avucunuzda çevirdiğinizi fark etmiyor. Üç el üst üste kaybedince sırıtışı değişiyor: bu sefer saygıyla bakıyor.', { altin: 10 }),
+      yok: { git: 'remzi_hesap', soyle: 'Remzi bileğinizi masaya yapıştırıyor. "Benim masamda, bana?" Arkasındaki adamlar duvardan ayrılıyor.' } },
+    { m: 'Oyun yerine, bildikleri için para teklif et', bedel: 5, ...remziOk('Remzi parayı tartıyor, dişliyor, cebine atıyor.') },
+    { m: 'Gözdağı ver: fenerler hakkında ne biliyorsa anlatsın', zar: { bec: 'gozdagi', zd: 15 },
+      ok: remziOk('Remzi\'nin gülümsemesi yüzünde donuyor. Adamlarına eliyle "durun" işareti yapıyor. "Sakin, sakin. Konuşuruz."', { set: { remzi_bitti: 1, parola: 1, remzi_kin: 1 } }),
+      yok: { git: 'remzi_hesap', soyle: 'Remzi gülüyor, ama gözleri gülmüyor. "Kırkfener\'de bana bunu son söyleyen, şimdi sazların dibinde." Arkasındaki adamlar duvardan ayrılıyor.' } },
+    { m: 'Masadan kalk', git: 'han' }
+  ]
+};
+
+S.remzi_hesap = {
+  metin: 'Handaki uğultu kesiliyor. Hatçe Ana tezgâhın altına uzanıyor.',
+  sec: [
+    { m: 'Özür dile, zararını öde', bedel: 5, set: { remzi_bitti: 1 }, git: 'han', soyle: 'Remzi parayı sayıp cebine atıyor. "Bu masa sana kapalı."' },
+    { m: 'Tek kelime etmeden kalk, kapıya yürü', zar: { bec: 'ikna', zd: 12 },
+      ok: { set: { remzi_bitti: 1 }, git: 'han', soyle: 'Remzi sizi uzun uzun süzüyor, sonra adamlarına başını sallıyor. "Gitsin."' },
+      yok: { soyle: 'İlk yumruk siz sırtınızı döner dönmez geliyor.', savas: KAVGA_SAVAS } },
+    { m: 'Geri adım atma', savas: KAVGA_SAVAS }
+  ]
+};
+
+S.tutuklama = {
+  metin: g => ({
+    kavga: 'İçeri önce Çavuş Nurbanu giriyor, arkasından mızraklı dört nöbetçi. Yerdeki adamlara, sonra size bakıyor. "Silahlar yere. Kırkfener\'de kan döken, geceyi suyun üstündeki kafeste geçirir."',
+    depo: 'Merdivenin başında Usta Bedirhan duruyor; yüzü kül gibi. Arkasında Çavuş Nurbanu ve iki nöbetçi. "Hırsızlar," diyor Bedirhan. "Loncanın mahzeninde." Nurbanu size uzun uzun bakıyor.',
+    cit: 'Bir kazık çatırdıyor. "Kim var orada?" Mızrak uçları ve bir fener ışığı. Çavuş Nurbanu çitin dibinde sizi buluyor. "Yasağı size kapıda kendi ağzımla söyledim."'
+  })[g.f.yakalanma || 'kavga'],
+  sec: [
+    { m: 'Derdini anlat, Çavuş\'u ikna etmeye çalış', zar: { bec: 'ikna', zd: 15, av: g => !!g.f.kanit_defter } ,
+      ok: g => ({ git: 'kasaba', set: g.f.kanit_defter ? { nurbanu_biliyor: 1 } : {},
+        soyle: 'Nurbanu sizi sonuna kadar dinliyor. "Bu seferlik," diyor sonunda. "İkincisi olmaz."' + (g.f.kanit_defter ? ' Giderken, yalnız sizin duyacağınız bir sesle ekliyor: "O defteri kaybetmeyin."' : '') }),
+      yok: Object.assign({}, ZINDAN, { soyle: '"Hâkime anlatırsınız. Yürüyün."' }) },
+    { m: 'Cezayı öde', bedel: 10, set: { sabika: 1 }, git: 'kasaba', soyle: 'Nurbanu altınları sayıyor, bir makbuz karalıyor. "Bir daha görmeyeyim."' },
+    { m: 'Teslim ol', ...ZINDAN, soyle: 'Silahlarınızı alıyorlar. Kazıkların arasından aşağı, suya doğru inen bir merdiven.' }
+  ]
+};
+
+S.zindan = {
+  yer: 'Kırkfener, su kafesi', zaman: '2. gün, şafak',
+  metin: 'Su kafesi, kasabanın altında, kazıkların arasına asılmış demir bir oda. Gece boyunca altınızda kara su şıpırdadı. Bir ara, çok uzaktan, suyun içinden gelen boğuk bir çan sesi duyduğunuzu sandınız.\n\nŞafakta kilidi Nurbanu kendi açıyor; para cezasını kesenizden almışlar. "Yedinci Fener\'in de söndüğü kesinleşti," diyor, sizi merdivene doğru yürütürken. "Lonca yine \'goblin\' diyor. Ben otuz yıldır goblin görürüm. Goblin kapı kırmaz, altından geçer."',
+  sec: [{ m: 'Meydana çık', git: 'sabah' }]
+};
+
+S.lonca = {
+  yer: 'Fenerciler Lonca Evi',
+  metin: g => (gun(g)
+    ? 'Lonca Evi\'nin kapısında bu sabah iki nöbetçi var. İçeriden yükselen sesler duyuluyor: lonca toplanmış. Kapıya yeni bir ilan çakılmış: "Goblin kulağı başına ON altın. Fenerciler Loncası." Nöbetçiler içeri kimseyi almıyor.'
+    : 'Lonca Evi\'nin duvarında kırk pirinç kanca var; her birinin altına bir isim kazınmış. "Selvi" yazan kancada fener yok. İçerisi fener yağı ve mürekkep kokuyor.\n\nUsta Bedirhan sizi ayakta karşılıyor: boynunda gümüş lonca zinciri, parmakları mürekkepli, gözlerinin altı mor. "Yolcular her zaman hoş gelir," diyor; sesi yorgun ama cilalı. "Fenerler için endişelenmeyin. Sazlıktaki goblinler son zamanlarda azdı; yağ çalıyor, fitil kesiyorlar. Lonca her goblin kulağına beş altın ödüyor, bilginiz olsun."'),
+  kisa: g => (gun(g) ? 'Lonca Evi\'nin kapısındaki nöbetçiler içeri kimseyi almıyor. Kapıdaki yeni ilanda goblin kulağı başına on altın yazıyor.' : 'Usta Bedirhan masasının başında. Sizi görünce kalemini bırakıyor.'),
+  sec: [
+    { m: 'Selvi\'yi sor', bir: true, kosul: g => !gun(g), set: { selvi_duydu: 1 },
+      soyle: '"Selvi\'yi goblinler aldı." Hiç duraksamadan söylüyor. "Arkasından adam yollamak, bir fenerci daha kaybetmek demek. Yasımızı tutuyor, işimize bakıyoruz."' },
+    { m: 'Sözlerini tart', bir: true, kosul: g => !gun(g), zar: { bec: 'sezgi', zd: 13 },
+      ok: { set: { bedirhan_supheli: 1 }, tp: 10, tpNeden: 'ipucu', soyle: 'Söylediklerinin tek kelimesine kendisi de inanmıyor. Yalan söyleyen biri gibi değil, ezberini okuyan biri gibi konuşuyor. Ve korkuyor: "yağ" lafı her geçtiğinde gözü, arkasındaki demir kuşaklı mahzen kapısına kayıyor.' },
+      yok: { soyle: 'Yorgun, kibar, ölçülü. Yüzünden bir şey okunmuyor.' } },
+    { m: 'Yağın bozuk olduğunu yüzüne söyle', bir: true, kosul: g => !gun(g) && (g.f.iz_fitil || g.f.cira_guven || g.f.sumbul_bilgi), zar: { bec: 'ikna', zd: 15 },
+      ok: { set: { bedirhan_itiraf: 1, karaoguz_duydu: 1 }, tp: 25, tpNeden: 'Bedirhan\'ın ağzından kaçan', git: 'kasaba', soyle: 'Bedirhan\'ın cilası bir an çatlıyor. "Bilmediğiniz işe karışıyorsunuz," diyor boğuk bir sesle. "Loncanın Karaoğuz\'a borcu var. Yağını almak zorundayız. Mavi yanıyor, evet. Ama yanıyor." Sonra toparlanıp kapıyı gösteriyor. "İyi geceler."' },
+      yok: { soyle: '"Bu, loncaya iftiradır," diyor soğuk bir sesle. "Bir kere daha duyarsam Çavuş\'u çağırırım."' } },
+    { m: g => (cok(g) ? 'Biriniz Usta\'yı lafa tutarken bir başkası mahzen kapısına süzülsün' : 'Bedirhan arkasını döndüğünde mahzen kapısına süzül'),
+      kosul: g => !gun(g) && !g.f.depo_bitti, zar: { bec: 'gizlilik', zd: 13, av: cok },
+      ok: { git: 'depo_kapi', soyle: 'Bedirhan defterine eğildiğinde bir gölge duvarın dibinden kayıp merdivenden aşağı iniyor.' },
+      yok: yakalandi('depo', 'Bir döşeme tahtası gıcırdıyor. Bedirhan başını kaldırıyor, sandalyesini devirerek ayağa fırlıyor. "Nöbetçi!"') },
+    { m: 'Goblin kulaklarını masaya koy, ödülü iste', kosul: g => g.f.kulak > 0,
+      altin: g => (gun(g) ? 10 : 5) * g.f.kulak, set: { kulak: 0, odul_alindi: 1 },
+      soyle: g => (gun(g) ? 'Nöbetçi kulakları sayıp içeri sesleniyor; kapı aralığından bir kese uzatılıyor. Keseyi uzatan el titriyor.' : 'Bedirhan kulakları saymadan bir kese uzatıyor. Eli titriyor. "Loncanın teşekkürü," diyor, gözünüze bakmadan.') },
+    { m: 'Meydana çık', git: meydan }
+  ]
+};
+
+S.depo_kapi = {
+  yer: 'Lonca Evi, mahzen merdiveni',
+  metin: 'Mahzen kapısı meşeden, demir kuşaklı. Üstünde ağır bir asma kilit var. Yukarıdan Bedirhan\'ın sesi geliyor; ne kadar süreceği belli değil.',
+  sec: [
+    { m: 'Kilidi aç', bir: true, zar: { bec: 'hirsiz_alet', zd: 12, sinif: 'hirsiz' },
+      ok: { git: 'depo', soyle: 'Kilit yumuşak bir tıkırtıyla açılıyor.' },
+      yok: { set: { depo_bitti: 1 }, git: 'lonca', soyle: 'Kilit dişlerini bırakmıyor; maymuncuğun ucu içeride kırılıyor. Bu kilit bu gece açılmaz. Sessizce yukarı dönüyorsunuz.' } },
+    { m: 'Kapıyı omuzla', zar: { bec: 'atletizm', zd: 15 },
+      ok: { set: { depo_gurultu: 1 }, git: 'depo', soyle: 'Menteşeler çığlık atarak yerinden çıkıyor. Yukarıdaki ses kesiliyor. Vaktiniz az.' },
+      yok: yakalandi('depo', 'Kapı yerinden oynamıyor, ama gürültü bütün Lonca Evi\'nde yankılanıyor. Merdivende ayak sesleri.') },
+    { m: 'Vazgeç, yukarı dön', git: 'lonca' }
+  ]
+};
+
+S.depo = {
+  yer: 'Lonca Evi, mahzen',
+  metin: 'Mahzen fıçı dolu. Sol duvar boyunca dizilenler eski: tahtaları kararmış, mumlarında yalnız loncanın fener damgası var; birinin tıpasından sızan yağ kehribar rengi. Sağdakiler yeni. İçlerindeki yağ koyu, neredeyse siyah; ağır, durgun bir su kokusu veriyor. Yenilerin mumunda, fener damgasının altında ikinci bir damga duruyor: halka içinde bir tuz kristali.\n\nKapının yanındaki rahlede kalın bir hesap defteri açık bırakılmış.',
+  sec: [
+    { m: 'Defteri incele ve yanına al', bir: true, set: { kanit_defter: 1, karaoguz_duydu: 1, kahya_duydu: 1 }, tp: 25, tpNeden: 'kanıt',
+      soyle: 'Defterde tuhaf olan şu: lonca, yağ için Karaoğuz\'a para ödemiyor. Karaoğuz loncaya ödüyor. Her ayın başında aynı satır: "K. Tuzlası\'ndan, sükût bedeli." Son sayfada başka bir not var: "Yedinci Fener: eski yağ, her gece iki fıçı tuzlaya. Teslim alan: Kâhya Mümtaz."' },
+    { m: 'Kara yağdan bir şişe örnek al', bir: true, set: { yag_ornek: 1 }, soyle: 'Yağ şişeye ağır ağır akıyor. Şişe, elinizde olması gerekenden soğuk.' },
+    { m: 'Eski yağdan bir şişe doldur', bir: true, kosul: g => !g.f.temiz_yag, set: { temiz_yag: 1 }, soyle: 'Kehribar rengi yağ mum ve reçine kokuyor.' },
+    { m: 'Kara yağa Büyü Sezme ritüeli yap (yaklaşık on dakika)', bir: true, kosul: g => varSinif(g, 'buyucu') && !g.f.depo_gurultu, set: { buyu_sezme: 1 }, tp: 10, tpNeden: 'ipucu',
+      soyle: 'Büyücünün gözünde kara fıçıların üstünde soluk, isli bir hale beliriyor: ölüm büyüsü. Zayıf, ama her fıçıda aynı. Fener yağının içinde ölüm büyüsünün ne işi var?' },
+    { m: 'Mahzenden çık', git: 'lonca',
+      kosul: g => !g.f.depo_gurultu, set: { depo_bitti: 1 }, soyle: 'Yukarı çıktığınızda Bedirhan hâlâ defterinin başında. Kimse bir şey fark etmemiş.' },
+    { m: 'Mahzenden çık', kosul: g => !!g.f.depo_gurultu, ...yakalandi('depo', '') }
+  ]
+};
+
+S.aktar = {
+  yer: 'Aktar Sümbül\'ün dükkânı',
+  metin: 'Tavandan kurutulmuş otlar, raflardan kavanozlar sarkıyor. Aktar Sümbül ufak tefek, keskin bakışlı bir kadın; terazisinin başından kalkmadan sizi süzüyor. "Şifa iksiri elli altın, pazarlık yok. Başka derdiniz varsa söyleyin."',
+  kisa: 'Aktar Sümbül terazisinin başında.',
+  sec: [
+    { m: 'Şifa iksiri satın al', bedel: 50, esya: { iksir: 1 }, soyle: 'Sümbül raftan kırmızı mumlu küçük bir şişe indiriyor.' },
+    { m: g => (g.f.yag_ornek ? 'Kara yağ örneğini göster' : 'Fenerdeki kara tortuyu anlat'), bir: true, kosul: g => g.f.iz_fitil || g.f.yag_ornek,
+      set: { sumbul_bilgi: 1 }, tp: 10, tpNeden: 'ipucu',
+      soyle: 'Sümbül burnunu kırıştırıyor. "Bu balık yağı değil, don yağı hiç değil. Bataklıkta boğulmuş şeylerden eritilmiş. Ebeler buna ölü yağı der: alevi önce mavi yakar, sonra boğar." Terazisine dönüyor. "Bunu fenere koyan, feneri yakmak istemiyor."' },
+    { m: 'Dükkândan çık', git: meydan }
+  ]
+};
+
+S.kapi_gece = {
+  yer: 'Kırkfener, Tuz Kapısı',
+  metin: 'Tuz Kapısı\'nın sürgüsü inmiş. Çavuş Nurbanu mangalın başında, yanında iki nöbetçi var. Kapının ötesinde Tuzyolu sise gömülüyor; görebildiğiniz ilk üç fener yanıyor, sonrası karanlık.',
+  kisa: 'Tuz Kapısı kapalı. Nurbanu mangalın başında.',
+  sec: [
+    { m: 'Nurbanu\'yu ikna et: bu gece yola çıkmanız gerek', bir: true, zar: { bec: 'ikna', zd: 14, av: g => !!(g.f.cira_guven || g.f.kanit_defter || g.f.nurbanu_biliyor) },
+      ok: { git: 'yol_gece', soyle: 'Nurbanu uzun süre yüzünüze bakıyor. Sonra küçük yan kapının sürgüsünü kendi eliyle çekiyor. "Görmedim, duymadım. Şafaktan önce dönün."' },
+      yok: { soyle: '"Emir emirdir. Sabah gelin."' } },
+    { m: 'Genç nöbetçiye el altından para uzat', bedel: 5, git: 'yol_gece',
+      soyle: 'Nurbanu mangala odun atarken genç nöbetçi yan kapıyı bir karış aralıyor. Para avucunda kayboluyor.' },
+    { m: 'Karanlık köşeden kazıklı çiti aş', zar: { bec: 'gizlilik', zd: 11, kim: 'grup' },
+      ok: { git: 'yol_gece', soyle: 'Islak kazıklardan teker teker iniyorsunuz. Yukarıda mangalın ışığı kıpırdamıyor.' },
+      yok: yakalandi('cit', '') },
+    { m: 'Meydana dön', git: 'kasaba' }
+  ]
+};
+
+const BOGULMUS_SAVAS = {
+  dusman: BOGULMUS,
+  kazan: g => ({ set: { bogulmus_bitti: 1 }, git: 'besinci',
+    soyle: g.f._olen ? 'Boğulmuşlar kalasların üstünde hareketsiz yatıyor; birkaç dakika içinde tuzlu bir çamura dönüşüp aralıklardan suya sızıyorlar.' : 'Boğulmuşlar geri geri kara suya çekiliyor. Yol açık.' }),
+  kacis: { git: 'yol_gece', soyle: 'Son yanan fenerin ışığına kadar geri çekiliyorsunuz. Boğulmuşlar aydınlığın tam kenarında duruyor ve beklemeye devam ediyor.' }
+};
+
+S.yol_gece = {
+  yer: 'Tuzyolu, dördüncü fener', zaman: '1. gün, gece yarısına doğru',
+  metin: 'Kasabanın ışıkları arkanızda sise gömülüyor. Yanan her fener, karanlığın içinde sarı bir ada. Üçüncüden sonrası yok: önünüzde yalnız kalasların gıcırtısı, iki yanda suyun sesi.\n\nBeşinci direğe yaklaşırken ses değişiyor. Bu, su şıpırtısı değil: ıslak, ağır bir şeyin kalaslara tırmanışı. Sisin içinden şekiller doğruluyor. Şişmiş, tuz bağlamış, üstlerinden su süzülen insan bedenleri. Boğulmuşlar.\n\nYolu kesiyorlar, ama arkanızdaki son yanan fenerin ışığına girmiyorlar. Aydınlığın tam kenarında duruyorlar.',
+  kisa: 'Boğulmuşlar hâlâ beşinci direğin önünde, aydınlığın kenarında bekliyor.',
+  sec: [
+    { m: 'Silah çek, saldır', savas: BOGULMUS_SAVAS },
+    { m: 'Aralarından sıyrılıp beşinci feneri temiz yağla yakmayı dene', kosul: g => !!g.f.temiz_yag, zar: { bec: 'akrobasi', zd: 12, yg: false },
+      ok: { set: { fener_yandi: 1, bogulmus_bitti: 1, temiz_yag: 0 }, tpBol: tpTop(BOGULMUS), git: 'besinci',
+        soyle: 'Uzanan kolların altından kayıp direğe varıyorsunuz. Fitil önce cızırdıyor, sonra alev sapsarı açılıyor.\n\nIşık üstlerine düşer düşmez boğulmuşlar duruyor. Bağırmıyor, kaçmıyorlar: geri geri, sessizce suya iniyorlar. Son baş da kara suyun altında kayboluyor.' },
+      yok: { soyle: 'Direğe varamadan şişmiş bir kol sizi kalaslara savuruyor. Şişe elinizde, sağlam; ama artık aralarındasınız.',
+        hasar: { kim: 'son', zar: '1d6+1', neden: 'Boğulmuşun yumruğu' }, savas: BOGULMUS_SAVAS } },
+    { m: 'Yolun kenarından koşup aralarından geç', zar: { bec: 'atletizm', zd: 11, kim: 'grup' },
+      ok: { set: { bogulmus_gecildi: 1 }, git: 'besinci', soyle: 'Kaygan kalasların kenarından, uzanan ellerin bir karış ötesinden geçiyorsunuz. Boğulmuşlar peşinizden gelmiyor: ağır ağır dönüp kasabaya, yanan fenerlere bakmaya devam ediyorlar.' },
+      yok: { set: { bogulmus_gecildi: 1 }, git: 'besinci', hasar: { kim: 'rastgele', zar: '1d6+1', neden: 'Boğulmuşun yumruğu' },
+        soyle: 'Biriniz geride kalıyor ve şişmiş bir yumruk sırtına iniyor. Yine de geçiyorsunuz. Boğulmuşlar peşinizden gelmiyor: ağır ağır dönüp kasabaya, yanan fenerlere bakmaya devam ediyorlar.' } },
+    { m: 'Kasabaya geri dön', git: 'kasaba', soyle: 'Yan kapı aralık bırakılmış. Mangalın başındaki nöbetçi başını öbür yana çeviriyor.' }
+  ]
+};
+
+S.besinci = {
+  yer: 'Tuzyolu, beşinci fener', zaman: g => (g.ziyaret.besinci && g.zaman ? g.zaman : gun(g) ? '2. gün, öğleden önce' : '1. gün, gece yarısı'),
+  metin: g => (gun(g)
+    ? 'Gün ışığında Tuzyolu başka bir yer: sis incelmiş, sazlar sarı, su hareketsiz. ' + (g.ziyaret.yol_gece ? 'Boğulmuşlardan iz yok' : 'Yol boş') + '; yalnız beşinci direğin çevresindeki kalaslarda tuzlu, ıslak el izleri kurumuş. Direğin dibinde üç yassı taş üst üste duruyor.\n\nİleride, küçük bir adanın üstünde, Yedinci Fener\'in bodur taş kulesi görünüyor. Üst katından ince bir duman tütüyor.'
+    : (g.f.fener_yandi ? 'Beşinci fener yeniden yanıyor; sarı ışığı kalasların üstüne geniş bir halka çiziyor.' : 'Beşinci direk karanlık. Kalaslar ıslak ve kaygan.') + ' Direğin dibinde üç yassı taş üst üste konmuş.\n\nİleride altıncı direk de karanlık. Onun ötesinde, sisin içinde, küçük bir adanın üstünde bodur bir taş kule seçiliyor: Yedinci Fener. Tepesindeki fener kafesi sönük, ama üst kat penceresinin kepenk aralığından ışık sızıyor.'),
+  kisa: g => (gun(g) ? 'Beşinci direk. İleride Yedinci Fener\'in kulesi, üst katından duman tütüyor.' : 'Beşinci direk. İleride, sisin içinde, Yedinci Fener\'in kulesi.'),
+  pasif: [{ zd: 12, metin: 'Yoldan sazlığa doğru, kalasların kenarından aşağı sarkıtılmış bir saz hasır var. Üstünde küçük, çıplak ayak izleri: gidiş geliş çok.', set: { iz_hasir: 1 } }],
+  sec: [
+    { m: 'Üç taşa üç kere vur', kosul: g => g.f.kamp_yolu && !g.f.kamp_bitti, git: 'kamp_konus',
+      soyle: 'Üçüncü vuruştan sonra sazlar aralanıyor. Cırt. Arkasında, ellerinde kısa mızraklarla iki goblin daha. Cırt onlara bir şeyler cırlıyor; mızraklar iniyor. Saz hasırların üstünden, suyun içinden, sizi yürütüyorlar.' },
+    { m: g => (g.f.iz_hasir ? 'Saz hasırdaki izleri sazlığın içine doğru takip et' : 'Küçük ayak izlerini sazlığın içine doğru takip et'), bir: true, kosul: g => (g.f.iz_hasir || g.f.iz_ayak) && !g.f.kamp_bitti && !g.f.kamp_yolu, zar: { bec: 'hayatta', zd: 12 },
+      ok: { set: { kamp_bulundu: 1 }, git: 'kamp_gizli' },
+      yok: { soyle: 'İzler suya giriyor, çıkıyor, birbirine karışıyor. Yarım saat sonra, dizinize kadar çamur içinde, başladığınız yere dönmüş oluyorsunuz.' } },
+    { m: 'Bildiğin yoldan kampın kıyısına dön', kosul: g => !!g.f.kamp_bulundu && !g.f.kamp_bitti && !g.f.kamp_yolu, git: 'kamp_gizli' },
+    { m: 'Beşinci feneri temiz yağla yak', kosul: g => !!g.f.temiz_yag && !g.f.fener_yandi && !!g.f.bogulmus_bitti && !gun(g), set: { fener_yandi: 1, temiz_yag: 0 },
+      soyle: 'Şişedeki temiz yağla beşinci feneri yakıyorsunuz. Alev sapsarı açılıyor; ışığı kalasların üstüne geniş bir halka çiziyor.' },
+    { m: 'Sazlığa dön, ölü goblinlerin kulaklarını kes (lonca ödül veriyor)', kosul: g => g.f.kulak_var > 0, set: g => ({ kulak: (g.f.kulak || 0) + g.f.kulak_var, kulak_var: 0 }),
+      soyle: 'Sazlığa dönüp işi bitiriyorsunuz. Kimse konuşmuyor.' },
+    { m: 'Direğin dibinde kısa bir dinlenme ver (bir saat)', bir: true, dinlen: 'kisa' },
+    { m: 'Kuleye yürü', git: g => (gun(g) || g.f.kule_kacti ? 'kule_bos' : 'kule_dis') },
+    { m: 'Kasabaya dön', kosul: gun, git: 'kasaba_gun' }
+  ]
+};
+
+const KAMP_SAVAS = surpriz => ({
+  dusman: KAMP, surpriz,
+  kazan: g => ({ set: { kamp: g.f._olen ? 'katliam' : 'baskin', kamp_bitti: 1, goblin_kan: 1, temiz_yag: 1, kulak_var: g.f._olen }, altin: 12, git: 'besinci',
+    soyle: 'Kamp sessiz. Kaçabilenler sazlara dağıldı. Kulübelerde on iki altın eden ıvır zıvır ve fener halkasından alabileceğiniz kadar temiz yağ var. Yerde, bir çocuğun düşürdüğü sazdan bir bebek duruyor.\n\nHalkadaki fenerlerden biri devrilip sönüyor. Suyun içinde bir şey kıpırdıyor.' }),
+  kacis: { set: { kamp: 'dusman', kamp_bitti: 1 }, git: 'besinci', soyle: 'Sazlığın içinden yola kadar arkanızdan taş yağıyor.' }
+});
+
+S.kamp_gizli = {
+  yer: 'Sazdiş kampı',
+  metin: 'Sazların ortasında bir açıklık: kamıştan örülmüş yuvarlak kulübeler, aralarında kurutulan balıklar. Açıklığın çevresine bir halka hâlinde fenerler dizilmiş. Hepsi çalıntı, hepsinin alevi sarı. Goblinler halkanın içinde, sıkışık oturuyor. Aralarında çocuklar var. Nöbetçiler suya bakıyor, size değil.',
+  sec: [
+    { m: 'Eller açık, ışığın içine yürü', zar: { bec: 'ikna', zd: 13, dez: g => !!g.f.goblin_kan },
+      ok: { git: 'kamp_konus', soyle: 'Bir çığlık; mızraklar kalkıyor. Sonra yaşlı bir dişi goblin tek kelime söylüyor ve herkes duruyor.' },
+      yok: { git: 'kamp_gergin', soyle: 'Bir çığlık kopuyor. Çocuklar kulübelere kaçışıyor, mızraklar size dönüyor, ilk taş kulağınızın dibinden geçiyor.' } },
+    { m: 'Baskın yap', savas: KAMP_SAVAS('pc') },
+    { m: 'Sessizce geri çekil', git: 'besinci' }
+  ]
+};
+
+S.kamp_gergin = {
+  metin: 'Halkanın içinden size doğru taşlar ve cırlamalar yağıyor. Henüz kimse mızrak atmadı.',
+  sec: [
+    { m: 'Geri çekil', set: { kamp: 'dusman', kamp_bitti: 1 }, git: 'besinci', soyle: 'Sazlığın içinden yola kadar arkanızdan taş yağıyor. Bu kampa bir daha elinizi kolunuzu sallayarak giremezsiniz.' },
+    { m: 'Dövüş', savas: KAMP_SAVAS(null) }
+  ]
+};
+
+S.kamp_konus = {
+  yer: 'Sazdiş kampı',
+  metin: g => 'Sizi fener halkasının ortasına oturtuyorlar. Karşınıza, omuzları yosun tutmuş gibi yeşil bir pelerinle, çok yaşlı bir goblin çöküyor: Yosun Ana. Ortak Dil\'i düzgün.\n\n"Biz taş evde yaşardık," diyor. "Suyun ortasındaki çan evinde. Sizinkiler oraya manastır der. Fenerler mavi yanmaya başlayınca altındaki nefes aldı. Sudaki ölüler kalktı. Biz kaçtık. Yağ çalıyoruz, çünkü sarı ateş onları uzak tutuyor. Sizinkiler bizi suçluyor, çünkü kolay."\n\nKuleyi gösteriyor. ' + (gun(g) || g.f.kule_kacti
+    ? '"Fener kız bunu biliyordu. Bize ekmek verdi, biz ona saz yolunu gösterdik. ' + (gun(g) ? 'Bu sabah' : 'Az önce') + ' tuz adamlar onu kayığa koyup götürdü. Tuzlaya."'
+    : '"Fener kız bunu biliyordu. Bize ekmek verdi, biz ona saz yolunu gösterdik. Şimdi yüksek taş evde, üst katta, kapalı. Bu gece tuz adamlar kayıkla geldi. Kapısını kırıyorlar."'),
+  sec: [
+    { m: 'Kuleye gizli bir yol iste', bir: true, kosul: g => !gun(g) && !g.f.kule_kacti, zar: { bec: 'ikna', zd: 12, av: g => g.f.cirt === 'dost', dez: g => g.f.cirt === 'kustu' },
+      ok: { set: { rehber: 1, kamp: 'dost' }, tp: 50, tpNeden: 'Sazdiş\'in yardımı',
+        soyle: 'Yosun Ana uzun uzun yüzünüze bakıyor, sonra arkasındaki genç bir gobline başını sallıyor. "Sizi su kapısına götürür. Sazdiş öbür yanda gürültü yapar: taş, çığlık, ateş. Tuz adamlar oraya bakar." Parmağını kaldırıyor. "Fener kızı sağ çıkarın. Yemini bilen son kişi o."' },
+      yok: { set: { kamp: 'notr' }, soyle: '"Sizin için ölmeyiz," diyor Yosun Ana. "Yolu biliyorsunuz. Kule orada."' } },
+    { m: 'Temiz yağ satın al', bir: true, bedel: 3, kosul: g => !g.f.temiz_yag, set: { temiz_yag: 1 },
+      soyle: 'Bir çocuk koşup halkadaki fenerlerden birinin yedek şişesini getiriyor.' },
+    { m: '"Altındaki"nin ne olduğunu sor', bir: true, set: { suskun_duydu: 1 },
+      soyle: g => '"Adını söyleyen olmadı ki bilelim. Biz Suskun deriz. Çan evini yapanlar onu oraya kapadı, üstüne kırk ateş yaktı. Ateşler onu öldürmez. Uyutur." Sönük bir fenere bakıyor. ' + (g.f.fener_yandi ? '"Bu gece biri yeniden yandı: otuz beş. Yetmez."' : '"Otuz dört kaldı. Dün otuz beşti."') },
+    { m: 'Kamptan ayrıl', git: 'besinci', set: g => ({ kamp_bitti: 1, kamp: g.f.kamp || 'notr', selvi_tuzlada: gun(g) || g.f.kule_kacti ? 1 : (g.f.selvi_tuzlada || 0) }) }
+  ]
+};
+
+S.kule_dis = {
+  yer: 'Yedinci Fener adası', zaman: '1. gün, gece yarısını geçe',
+  metin: g => 'Tuzyolu, kulenin durduğu adaya kısa bir taş köprüyle bağlanıyor. Kule bodur ve eski; vaktiyle sal iskelesiymiş. Kapısının önünde bir mangal yanıyor, kıyıya yassı bir kayık çekilmiş, yanına fıçılar yığılmış. Adada ' + kuleYazi(g) + ' var: biri kulenin içinde, ötekiler mangalın başında.\n\nÜst kattan düzenli bir ses geliyor: bir balta, tahtaya iniyor.' + (g.f.rehber ? '\n\nYanınızdaki genç goblin sazların arasından adanın arka yüzünü gösteriyor: su seviyesinde, yosunlu, alçak bir demir kapı. Sonra karanlığa doğru kısa bir ıslık çalıyor; uzaktan bir ıslık karşılık veriyor. Sazdiş hazır.' : ''),
+  kisa: 'Yedinci Fener adası. Mangal, kayık, fıçılar; üst katta balta sesi.',
+  pasif: [{ zd: 12, metin: 'Adamlar nöbetleşe yukarı çıkıp bir kapıyı kırmaya uğraşıyor; içeride biri kendini kapatmış. Kapı dayanıyor, ama uzun sürmeyecek. Mangalın başındakilerden birinin kuşağında, halka içinde tuz kristali olan bir damga asılı.' }],
+  sec: [
+    { m: 'Goblin rehberin peşinden adanın arkasına dolan, su kapısından gir', kosul: g => !!g.f.rehber, set: { kule_gizli: 1 }, git: 'kule_ic',
+      soyle: g => 'Adanın öbür yanında bir çığlık kopuyor, ardından taş sesleri, sazların içinde bir alev. Mangalın başındakiler küfrederek o yana koşuyor; üst kattaki balta da susuyor, merdivende ayak sesleri iniyor.\n\n' + (g.f.anahtar ? 'Paslı anahtar kilitte iki kere dönüyor.' : 'Genç goblin, alçak demir kapının altındaki aralıktan bir yılan gibi süzülüyor. İçeriden bir sürgü sesi geliyor ve kapı aralanıyor.') },
+    { m: 'Adanın arkasından dolan, su kapısını anahtarla aç', kosul: g => g.f.anahtar && !g.f.rehber, zar: { bec: 'gizlilik', zd: 11, kim: 'grup' },
+      ok: { set: { kule_gizli: 1 }, git: 'kule_ic', soyle: 'Göğsünüze kadar suyun içinde, sazları aralayarak adanın arkasına dolanıyorsunuz. Yukarıdaki balta sesi kesiliyor: baltayı tutan adam soluklanmak için mangalın başına iniyor. Paslı anahtar kilitte iki kere dönüyor.' },
+      yok: { soyle: 'Suya giren bir ayak, yüksek bir şapırtı. Mangalın başındakiler ayağa fırlıyor.', savas: kuleSavas(null, 'kule_ic') } },
+    { m: 'Parolayı söyle, nöbeti devralmaya gelmiş gibi yaklaş', kosul: g => !!g.f.parola, zar: { bec: 'aldatma', zd: 12, dez: g => !!g.f.kule_tanindi },
+      ok: { git: 'kule_blof' },
+      yok: { soyle: '"Tuz ve sükût," diyorsunuz. Karşınızdaki adam gözlerini kısıyor. "Parola doğru. Surat yanlış." Palalar çekiliyor.', savas: kuleSavas(null, 'kule_ic') } },
+    { m: 'Pusu kur: ilk darbeyi sen vur', zar: { bec: 'gizlilik', zd: 12, kim: 'grup', av: g => !!g.f.rehber, dez: g => !!g.f.kule_tanindi },
+      ok: { soyle: 'Mangalın ışığının bittiği yere kadar sokuluyorsunuz. Kimse başını çevirmiyor.', savas: kuleSavas('pc', 'kule_ic') },
+      yok: { soyle: 'Bir kalas gıcırdıyor. "Kim var orada?"', savas: kuleSavas(null, 'kule_ic') } },
+    { m: 'Açıktan yürü, konuşmayı dene', git: 'kule_konus' },
+    { m: 'Beşinci direğe geri çekil', git: 'besinci' }
+  ]
+};
+
+const KULE_BARIS = soyle => ({ set: { kule_temiz: 1 }, tpBol: tpTop(KULE), git: 'kule_ic', soyle });
+
+S.kule_konus = {
+  metin: g => kuleBas(g) + ' ayağa kalkıyor; öbürleri palalarına davranıyor. "Yol kapalı," diyor. "Lonca işi. Geldiğiniz gibi gidin." Yukarıda balta bir an duruyor, sonra yeniden başlıyor.',
+  sec: [
+    { m: 'Gözdağı ver: bu iş için ölmeye değmez', zar: { bec: 'gozdagi', zd: 15 },
+      ok: KULE_BARIS('Adam önce sizi, sonra kendi adamlarını tartıyor. "Bize ceset parası verilmedi," diyor sonunda. Bir ıslık çalıyor. Yukarıdaki balta susuyor; adamlar kayığa doluşuyor ve fıçıların yarısını geride bırakarak sisin içine kürek çekiyor.'),
+      yok: { soyle: 'Adam gülüyor. "Duydunuz mu çocuklar?" Palalar çekiliyor.', savas: kuleSavas(null, 'kule_ic') } },
+    { m: 'Onlara ödenenden fazlasını teklif et', bedel: 20,
+      ...KULE_BARIS('Adam keseyi avucunda tartıyor. "Kâhya bu kadarını bir ayda vermez." Bir ıslık çalıyor. Yukarıdaki balta susuyor; adamlar kayığa doluşup sisin içine kürek çekiyor. Fıçıların yarısı kıyıda kalıyor.') },
+    { m: 'Saldır', savas: kuleSavas(null, 'kule_ic') },
+    { m: 'Geri çekil', set: { kule_tanindi: 1 }, git: 'besinci' }
+  ]
+};
+
+S.kule_blof = {
+  metin: g => (g.f.kule_tanindi ? 'Mangalın başındaki adam parolayı duyunca uzun uzun yüzünüze bakıyor, sonra omuz silkiyor. "Baştan söyleseydiniz ya. Nöbet değişimi mi? Geç kaldınız."' : 'Mangalın başındaki adam parolayı duyunca omuzlarını gevşetiyor. "Nöbet değişimi mi? Geç kaldınız."') + ' Çenesiyle kuleyi gösteriyor. "Kız üst kata kapandı, kapının arkasına sandıkları yığdı. Kâhya diri istiyor. Biz fıçıları yükleyelim, kızı siz indirin."',
+  sec: [
+    { m: 'Kimin için çalıştıklarını ağzından al', bir: true, zar: { bec: 'aldatma', zd: 13 },
+      ok: { set: { kahya_duydu: 1 }, tp: 10, tpNeden: 'ipucu', soyle: '"Kimin olacak? Kâhya Mümtaz\'ın. Karaoğuz\'un tuzlasında ne varsa onun elinden geçer." Adam yere tükürüyor. "Eski yağı ne yaptıklarını sorma. Ben de sormuyorum."' },
+      yok: { soyle: 'Adam kaşlarını çatıyor. "Çok soru soruyorsun. İşine bak."' } },
+    { m: '"Kızı biz indiririz" de, kuleye gir', set: { kule_blof: 1 }, git: 'kule_ic',
+      soyle: 'Adam yukarıya bir ıslık çalıyor. Balta susuyor; terden sırılsıklam bir kaçakçı merdivenden inip yanınızdan geçiyor. "Kapı sizin olsun."' },
+    { m: 'Sırtlarını döndüklerinde saldır', savas: kuleSavas('pc', 'kule_ic') }
+  ]
+};
+
+S.kule_ic = {
+  yer: 'Yedinci Fener, kule',
+  metin: () => 'Kulenin alt katı bir yağ deposu. Raflarda loncanın eski, kehribar yağıyla dolu fıçılarından geriye birkaç tane kalmış; boşalan yerlere kara yağ fıçıları konmuş. Biri burada haftalardır yağ değiştiriyor.\n\nDar bir merdiven üst kata çıkıyor. Yukarıdaki kapının tahtası balta yarıklarıyla dolu, ama arkasına yığılanlar hâlâ tutuyor. Yarıkların birinden bir arbalet okunun ucu size çevriliyor.\n\n"Bir adım daha atan, gözünden yer," diyor içeriden bir kadın sesi. Yorgun, ama titremiyor.',
+  sec: [
+    { m: 'Çıra\'nın anahtarını yarıktan uzat', kosul: g => !!g.f.cira_guven, git: 'selvi',
+      soyle: 'İçeride uzun bir sessizlik. "Çıra iyi mi?" Sonra sandıkların çekilme sesi.' },
+    { m: 'Kim olduğunu ve neden geldiğini anlat', bir: true, zar: { bec: 'ikna', zd: 12 },
+      ok: { git: 'selvi', soyle: 'Ok ucu bir süre daha size bakıyor. Sonra geri çekiliyor ve sandıklar sürükleniyor.' },
+      yok: { soyle: '"Aşağıdakiler de öyle demişti." Ok ucu kıpırdamıyor.' } },
+    { m: 'Silahlarını basamağa bırak, geri çekil ve bekle', git: 'selvi',
+      soyle: 'Silahlar basamakta, siz aşağıda. Uzun süre hiçbir şey olmuyor. Sonra sandıklar çekiliyor ve kapı bir karış aralanıyor.' }
+  ]
+};
+
+S.selvi = {
+  metin: 'Selvi yirmilerinde, kısa saçlı, elleri eski yanık izleriyle dolu bir kadın. Arbaleti indiriyor ama bırakmıyor. Üç gecedir uyumadığı belli.\n\n"Karaoğuz\'un yağını denedim," diyor. "Bir hafta mavi yanıyor, sonra alevi içinden boğuyor. Usta Bedirhan biliyor; susması için para alıyor. Eski yağın yedeği burada dururdu. Almaya geldim, bunları buldum: iyi yağı fıçı fıçı tuzlaya taşıyor, yerine kara yağ koyuyorlar." Kırık bir gülüş. "Fenerleri karartmak istiyorlar. Hepsini."\n\n"Bizim bir yeminimiz vardır. Çıraklara ezberletirler: \'Kırk fener yanarken Suskun uyur.\' Ben onu ninni sanırdım." Yukarı çıkan demir merdiveni gösteriyor. "Gelin. Görmeniz lazım."',
+  sec: [{ m: 'Fener kafesine çık', git: 'tepe', set: { suskun_duydu: 1, karaoguz_duydu: 1 } }]
+};
+
+const YEDINCI = g => 'Selvi hazneyi eski yağla dolduruyor, fitili siz tutuşturuyorsunuz. Alev sarı ve geniş açılıyor. Işık suya vurduğunda solgun başlar tek tek dibe çekiliyor.' + (g.sahne === 'karar' ? '' : ' Çanın yankısı yarıda kesiliyor.') + '\n\n"' + (g.f.fener_yandi ? 'Otuz altı' : 'Otuz beş') + '," diyor Selvi sessizce. "Bir gecelik."';
+
+S.tepe = {
+  yer: 'Yedinci Fener, fener kafesi',
+  metin: 'Kulenin tepesindeki demir kafeste, insan boyunda, sönük bir fener duruyor. Buradan bütün bataklık görünüyor: arkada Kırkfener\'in ışıkları, Tuzyolu boyunca sarı noktalar, aralarında karanlık boşluklar.\n\nSelvi bataklığın içini gösteriyor. Sis bir an aralanıyor. Çok uzakta, kara suyun ortasında, taş bir çan kulesi yükseliyor. "Batık Manastır," diyor Selvi. "Çocukken suyun üstünde yalnız külahı görünürdü. Şimdi pencerelerini sayabiliyorum."\n\nSonra bir ses, bataklığın üstünden yuvarlanarak geliyor. Tek bir çan vuruşu: boğuk, suyun altından. Aşağıda, kıyıdaki suda, bir düzine solgun baş aynı anda o yöne dönüyor.',
+  sec: [
+    { m: 'Yedinci Fener\'i yak', kosul: g => !!g.f.kule_temiz, set: { yedinci_yandi: 1, can_sesi: 1 }, tp: 50, tpNeden: 'Yedinci Fener', git: 'karar', soyle: YEDINCI },
+    { m: 'Yedinci Fener\'i yak (aşağıdakiler ışığı görür)', kosul: g => !g.f.kule_temiz, set: { yedinci_yandi: 1, can_sesi: 1 }, tp: 50, tpNeden: 'Yedinci Fener', git: 'kule_cikis', soyle: YEDINCI },
+    { m: 'Feneri yakma, önce bu adadan çık', kosul: g => !g.f.kule_temiz, set: { can_sesi: 1 }, git: 'kule_cikis' },
+    { m: 'Feneri yakmadan aşağı in', kosul: g => !!g.f.kule_temiz, set: { can_sesi: 1 }, git: 'karar' }
+  ]
+};
+
+const CIKIS_OK = soyle => ({ tpBol: tpTop(KULE), git: 'karar', soyle });
+
+S.kule_cikis = {
+  yer: 'Yedinci Fener, kule',
+  metin: g => (g.f.yedinci_yandi
+    ? 'Aşağıdan bağırışlar yükseliyor. Fenerin yandığını gördüler. Merdivende ayak sesleri var.'
+    : 'Aşağıda adamlar hâlâ mangalın başında. Selvi\'yle birlikte bu adadan çıkmanız gerek.'),
+  sec: [
+    { m: 'Su kapısından, sazların arasından sessizce süzül', kosul: g => !g.f.yedinci_yandi && !g.f.rehber, zar: { bec: 'gizlilik', zd: 10, kim: 'grup' },
+      ok: CIKIS_OK('Selvi yolu sizden iyi biliyor. Göğsünüze kadar suyun içinde, sazların arasından, mangalın ışığını arkanızda bırakıyorsunuz. Adada kimse başını çevirmiyor.'),
+      yok: { soyle: 'Biriniz suyun içinde tökezliyor. Mangalın başından bir bağırış: "Kız kaçıyor!"', savas: kuleSavas(null, 'karar') } },
+    { m: 'Su kapısından çık; Sazdiş gürültüsünü sürdürürken uzaklaş', kosul: g => !g.f.yedinci_yandi && !!g.f.rehber,
+      ...CIKIS_OK('Adanın öbür yanında taşlar ve çığlıklar sürüyor. Genç goblin sizi su kapısının önünde bekliyor; saz hasırların üstünden, Selvi\'yle birlikte, kimse görmeden uzaklaşıyorsunuz.') },
+    { m: '"Kızı tuzlaya biz götürüyoruz" de, kayığı iste', kosul: g => !!g.f.kule_blof && !g.f.yedinci_yandi, zar: { bec: 'aldatma', zd: 14 },
+      ok: Object.assign(CIKIS_OK('Selvi başını eğip ellerini arkasında tutuyor. Mangalın başındaki adam omuz silkiyor. "Kâhya\'ya selam söyleyin." Kayık sizin. Sis adayı yutana kadar kimse konuşmuyor.'), { set: { kayik: 1 } }),
+      yok: { soyle: 'Adam önce Selvi\'nin çözük ellerine, sonra size bakıyor. "Bir dakika."', savas: kuleSavas(null, 'karar') } },
+    { m: 'Merdivenin başını tut, dövüş', savas: kuleSavas(null, 'karar') }
+  ]
+};
+
+const karar = (plan, ek) => Object.assign({ set: { plan, selvi: 'kurtuldu' }, tp: 150, tpNeden: 'Selvi sağ', git: 'son' }, ek || {});
+
+S.karar = {
+  yer: g => (g.f.kayik ? 'Bataklık, kaçakçı kayığı' : g.f.kule_temiz ? 'Yedinci Fener adası' : 'Sazlık, adanın açıkları'), zaman: '2. gün, şafağa az kala',
+  metin: 'Doğuda gökyüzü ağarıyor. Selvi, elinde arbaleti, Kırkfener\'in ışıklarına bakıyor.\n\n"Bedirhan beni kasabada görürse susturmanın bir yolunu bulur," diyor. "Karaoğuz\'un adamları da boş durmaz. Sabah olunca ne yapıyoruz?"',
+  sec: [
+    { m: 'Önce Yedinci Fener\'i yak', bir: true, kosul: g => !g.f.yedinci_yandi && !!g.f.kule_temiz, set: { yedinci_yandi: 1 }, tp: 50, tpNeden: 'Yedinci Fener', soyle: YEDINCI },
+    { m: 'Teslim olan adamı sorguya çek', bir: true, kosul: g => !!g.f.tutsak, set: { kahya_duydu: 1 }, tp: 10, tpNeden: 'ipucu',
+      soyle: '"Kâhya Mümtaz," diyor adam hemen. "Karaoğuz\'un kâhyası. Eski yağı tuzlaya istiyor, kara yağı fenerlere. Nedenini bilmem." Yutkunuyor. "Bir de kızı diri istiyordu. Yemini bilen son fenerciymiş."' },
+    { m: 'Kasabaya dön, olanları Çavuş Nurbanu\'ya anlat', ...karar('nurbanu') },
+    { m: 'Selvi\'yi Sazdiş kampına sakla, işi sessizce kurcalamayı sürdür', kosul: g => g.f.kamp === 'dost', ...karar('gizli') },
+    { m: 'Doğrudan Lonca Evi\'ne yürü, Bedirhan\'la yüzleş', ...karar('yuzles') },
+    { m: 'Selvi\'yi kardeşine kavuştur, sabah kervanla bu kasabadan ayrıl', ...karar('ayril') }
+  ]
+};
+
+S.sabah = {
+  yer: 'Kırkfener, Fener Meydanı', zaman: '2. gün, sabah',
+  metin: g => 'Sabah, kasabanın çanı çalarak geliyor. Meydandaki demir ağacın önünde bir kalabalık toplanmış: altı boş kancaya bakıyorlar. "Yedinci\'nin de söndüğü kesinleşti," diyor biri. "Kuleden duman çıkıyormuş," diyor bir başkası.\n\n' + (g.f.cira_guven
+    ? 'Çıra hanın kapısında, makası kucağında, gözleri kıpkırmızı. Sizi görünce bir şey demiyor. Demesine gerek yok.'
+    : 'Hanın kapısında fitil makaslı küçük bir oğlan, yumruklarını sıkmış, Lonca Evi\'ne bakıyor.') + '\n\nDemir Yakup\'un kervanı öğle vakti yola çıkmak üzere yükünü tutuyor.',
+  sec: [{ m: 'Meydana bak', git: 'kasaba_gun' }]
+};
+
+S.kasaba_gun = {
+  yer: 'Kırkfener, Fener Meydanı', zaman: '2. gün, sabah',
+  metin: 'Fener Meydanı gün ışığında daha küçük görünüyor. Han açık, aktar açık. Lonca Evi\'nin kapısında nöbetçiler duruyor. Tuz Kapısı ardına kadar açık; ötesinde Tuzyolu sazların arasında uzanıyor.',
+  kisa: 'Fener Meydanı. Tuz Kapısı açık.',
+  sec: [
+    { m: 'Üç Turna Hanı\'na gir', git: 'han' },
+    { m: 'Lonca Evi\'nin kapısına git', git: 'lonca' },
+    { m: 'Aktar dükkânına uğra', git: 'aktar' },
+    { m: 'Tuz Kapısı\'ndan Tuzyolu\'na çık', git: 'besinci', soyle: 'Kapıdaki nöbetçi bu sefer bir şey demiyor. Yanan fenerlerin yanından, sonra sönmüş olanların yanından geçiyorsunuz.' },
+    { m: 'Demir Yakup\'un kervanıyla kasabadan ayrıl', set: g => ({ plan: 'ayril', selvi: g.f.selvi || (g.f.selvi_tuzlada || g.f.kule_kacti ? 'kacirildi' : 'kayip') }), git: 'son' }
+  ]
+};
+
+const artciTemiz = g => !!(g.f.kule_kacti || g.f.kule_bos_temiz);
+const ARTCI_SAVAS = surpriz => ({
+  dusman: ARTCI, surpriz, teslim: true,
+  kazan: g => ({ set: { kule_bos_temiz: 1, tutsak: g.f._teslim || g.f._uyuyan ? 1 : 0 }, soyle: g.f._teslim ? 'Ada size kaldı. Teslim olan adam salın yanında diz çökmüş, bekliyor.' : g.f._uyuyan ? 'Ada size kaldı. Uyuyanı kendi kuşağıyla bağlıyorsunuz; az sonra gözünü açtığında dövüşecek hâli kalmamış.' : 'Ada size kaldı.' }),
+  kacis: { git: 'besinci', soyle: 'Köprüyü geçip beşinci direğe kadar çekiliyorsunuz. Peşinizden gelen olmuyor.' },
+  yenilgi: ESIR
+});
+
+S.kule_bos = {
+  yer: 'Yedinci Fener adası', zaman: g => (gun(g) ? '2. gün, öğle' : '1. gün, gecenin sonu'),
+  metin: g => (g.f.kule_kacti
+    ? 'Ada sessiz. Mangal devrilmiş, kayık gitmiş. Kulenin kapısı açık; içeride, üst katın kapısı balta darbeleriyle parçalanmış.'
+    : 'Gün ışığında ada ıssız görünüyor, ama değil: kıyıda bir sal, salın yanında son fıçıları yükleyen palalı adamlar var. Kulenin kapısı açık bırakılmış; üst kat penceresinin kepengi menteşesinden sarkıyor.'),
+  kisa: 'Yedinci Fener adası.',
+  sec: [
+    { m: 'Pusu kur', kosul: g => !artciTemiz(g), zar: { bec: 'gizlilik', zd: 11, kim: 'grup' },
+      ok: { savas: ARTCI_SAVAS('pc') }, yok: { soyle: 'Biri başını kaldırıyor. "Hey!"', savas: ARTCI_SAVAS(null) } },
+    { m: 'Saldır', kosul: g => !artciTemiz(g), savas: ARTCI_SAVAS(null) },
+    { m: 'Sazların arasında bekle, gitmelerini izle', kosul: g => !artciTemiz(g), set: { kule_bos_temiz: 1 },
+      soyle: 'Fıçılar yüklenince sal sisin içine süzülüyor. Ada size kalıyor.' },
+    { m: 'Kuleyi ara', bir: true, kosul: artciTemiz, zar: { bec: 'arastirma', zd: 12 },
+      ok: { set: { kanit_selvi: 1, suskun_duydu: 1 }, tp: 50, tpNeden: 'kanıt',
+        soyle: 'Üst katta devrilmiş bir yatak, kırık bir arbalet, yerde kurumuş birkaç damla kan. Yağ rafının arkasında, duvarla tahtanın arasına sıkıştırılmış bir defter buluyorsunuz. Selvi\'nin el yazısı: yağ denemeleri, tarihler, sönen fenerlerin listesi. Son sayfada tek satır var, altı iki kere çizilmiş: "Kırk fener yanarken Suskun uyur. Ninni değilmiş."' },
+      yok: { soyle: 'Kırık eşya, boş fıçılar. Biri burayı aceleyle, ama işini bilerek toplamış.' } },
+    { m: 'Teslim olan adamı sorguya çek', bir: true, kosul: g => artciTemiz(g) && !!g.f.tutsak, set: { kahya_duydu: 1, selvi_tuzlada: 1 }, tp: 10, tpNeden: 'ipucu',
+      soyle: '"Kızı şafakta kayıkla tuzlaya götürdüler," diyor adam hemen. "Kâhya Mümtaz diri istedi. Karaoğuz\'un kâhyası. Eski yağı tuzlaya istiyor, kara yağı fenerlere. Nedenini bilmem."' },
+    { m: 'Fener kafesine çık', bir: true, kosul: artciTemiz, set: { can_sesi: 1 },
+      soyle: 'Fener kafesinden bataklık göz alabildiğine görünüyor. Çok uzakta, suyun ortasında taş bir çan kulesi yükseliyor: Batık Manastır. Taşlarındaki eski su çizgisi, suyun şimdi durduğu yerden bir adam boyu yukarıda. Su çekilmiyor. Kule yükseliyor.\n\nSiz bakarken tek bir çan vuruşu bataklığın üstünden yuvarlanıp geliyor. Sazlardaki bütün kuşlar aynı anda havalanıyor.' },
+    { m: 'Bundan sonra ne yapacağınıza karar ver', kosul: artciTemiz, git: 'karar_gun' }
+  ]
+};
+
+const kararGun = plan => ({ set: { plan, selvi: 'kacirildi' }, git: 'son' });
+
+S.karar_gun = {
+  metin: g => (g.f.selvi_tuzlada ? 'Selvi götürülmüş.' : g.f.kule_kacti ? 'Kayık, elleri bağlı kadınla birlikte sisin içinde kayboldu.' : 'Üst kat boş. Kıyıda bir kayığın sürüklenme izi var.') + ' Elinizde bulduklarınız ve önünüzde, en iyi ihtimalle, birkaç gün var.',
+  sec: [
+    { m: g => (g.f.selvi_tuzlada ? 'Tuzlaya, Selvi\'nin peşine düş' : 'Kayığın izini sür'), ...kararGun('tuzla') },
+    { m: 'Bulduklarını Çavuş Nurbanu\'ya götür', ...kararGun('nurbanu') },
+    { m: 'Lonca Evi\'ne yürü, Bedirhan\'la yüzleş', ...kararGun('yuzles') },
+    { m: 'Kervanla bu kasabadan ayrıl', ...kararGun('ayril') }
+  ]
+};
+
+S.son = {
+  baslik: 'Birinci oturumun sonu',
+  yer: g => ({ nurbanu: 'Kırkfener, Tuz Kapısı', gizli: 'Sazdiş kampı', yuzles: 'Kırkfener, Lonca Evi', ayril: 'Tuzyolu, Demir Yakup\'un kervanı', tuzla: 'Sazak Bataklığı, tuzla yolu', esir: 'Sazak Bataklığı, kaçakçı kayığı' })[g.f.plan] || g.yer,
+  metin: g => ({
+    nurbanu: 'Tuz Kapısı\'na vardığınızda Çavuş Nurbanu mangalın başında, bütün gece sizi beklemiş gibi duruyor. Anlatacaklarınızı dinlemek için nöbetçilerini uzaklaştırıyor. Lonca Evi\'nin penceresinde bir perde kıpırdıyor.',
+    gizli: 'Yosun Ana, Selvi\'ye fener halkasının içinde bir yer gösteriyor. Selvi, bir goblin çocuğunun uzattığı kurutulmuş balığı alırken size bakıyor: "Tuzlaya giden yağın nereye döküldüğünü bulmamız lazım." Kasabada kimse onun yaşadığını bilmiyor. Şimdilik.',
+    yuzles: g.f.selvi === 'kurtuldu'
+      ? 'Lonca Evi\'nin kapısını çaldığınızda gün yeni doğuyor. Usta Bedirhan kapıyı kendi açıyor. Önce sizi, sonra arkanızda duranı görüyor; yüzünden bütün kan çekiliyor.'
+      : 'Lonca Evi\'nin kapısındaki nöbetçiler yolunuzu kesiyor. Sonra içeriden bir ses: "Bırakın gelsinler." Usta Bedirhan merdivenin başında duruyor; bir gecede on yaş yaşlanmış.',
+    ayril: (g.f.selvi === 'kurtuldu' ? 'Çıra, ablasını meydanın ucunda görünce fitil makasını düşürüp koşuyor.\n\n' : '') + 'Öğle vakti Demir Yakup\'un kervanı Tuz Kapısı\'ndan çıkıyor. Arkanızda Kırkfener küçülüyor. Yakup hiç konuşmuyor.\n\nÜçüncü günün akşamı, bataklık çoktan ufkun altında kalmışken, rüzgâr arkanızdan tek bir çan sesi getiriyor. Öküzler duruyor.',
+    tuzla: 'Kayık izleri doğuya, tuzlanın beyaz yığınlarına doğru gidiyor. Sazların arasından sizi izleyen sarı gözler var; dost mu, değil mi, henüz belli değil.',
+    esir: 'Kayığın dibinde, fıçıların arasında, bataklığın üstünden gelen tek bir çan vuruşu duyuyorsunuz. Kürekler bir an duruyor. Sonra daha hızlı çekilmeye başlıyor.'
+  })[g.f.plan] + '\n\nBirinci oturum burada biter.',
+  son: true, sonraki: 'oturum2', sec: []
+};
+
+S.oturum2 = {
+  baslik: 'İkinci oturum',
+  metin: 'İkinci oturum henüz yazılmadı. Kaydın duruyor: karakterlerin, bulduğun kanıtlar ve verdiğin karar ikinci oturuma taşınacak.',
+  son: true, sonraki: null, ozet: true, sec: []
+};
+
+// ============================ ÖZETLER ============================
+
+function ozet(g) {
+  const f = g.f, L = [];
+  L.push('Kırkfener\'e Demir Yakup\'un kervanıyla geldiniz. Tuzyolu\'ndaki fenerler birer birer sönüyor.');
+  if (f.iz_fitil) L.push('Sönen fenerin fitili kesilmişti; camında ' + (f.sumbul_bilgi ? '"ölü yağı"' : 'kara bir') + ' tortu vardı.');
+  if (f.cirt === 'dost') L.push('Goblin Cırt\'ı bıraktınız. Sazdiş kabilesinin yolunu o gösterdi.');
+  if (f.cirt === 'oldu') L.push('Sazlıktaki goblini öldürdünüz.');
+  if (f.cira_guven) L.push('Çıra, ablasının anahtarını ve temiz yağını size emanet etti.');
+  if (f.parola) L.push('Tilki Remzi\'den kaçakçıların parolasını öğrendiniz: "tuz ve sükût".');
+  if (f.kanit_defter) L.push('Lonca defteri sizde: Karaoğuz, Usta Bedirhan\'a "sükût bedeli" ödüyor.');
+  if (f.bedirhan_itiraf) L.push('Bedirhan, loncanın Karaoğuz\'a borçlu olduğunu ağzından kaçırdı.');
+  if (f.kamp === 'dost') L.push('Sazdiş goblinleri size yardım etti. Yosun Ana sizi tanıyor.');
+  if (f.kamp === 'katliam') L.push('Sazdiş kampını bastınız. Hayatta kalanlar sazlara dağıldı.');
+  if (f.kamp === 'baskin') L.push('Sazdiş kampını bastınız. Ölen olmadı, ama kamp dağıldı.');
+  if (f.kamp === 'dusman') L.push('Sazdiş kampı sizi taşlayarak kovdu.');
+  if (f.fener_yandi) L.push('Beşinci Fener\'i yeniden yaktınız.');
+  if (f.yedinci_yandi) L.push('Yedinci Fener\'i yeniden yaktınız. Çan sesi kesildi.');
+  if (f.sabika) L.push('Kırkfener\'de bir sabıkanız var.');
+  if (f.selvi === 'kurtuldu') L.push('Fenerci Selvi\'yi kuleden sağ çıkardınız.');
+  if (f.selvi === 'kacirildi' && f.selvi_tuzlada) L.push('Selvi\'yi tuzlaya götürdüler.');
+  else if (f.selvi === 'kacirildi' && f.kule_kacti) L.push('Kuleden, elleri bağlı bir kadını kayıkla götürdüler.');
+  else if (f.selvi === 'kacirildi' && f.kule_bos_temiz) L.push('Yedinci Fener\'in üst katını boş buldunuz.');
+  if (f.kanit_selvi) L.push('Selvi\'nin defteri sizde.');
+  if (f.kahya_duydu) L.push('Eski yağın tuzlaya tesliminde Kâhya Mümtaz\'ın adı geçiyor.');
+  if (f.can_sesi) L.push('Batık Manastır\'ın çan kulesi sudan yükseliyor. Çanı kendi kendine vurdu.');
+  const plan = { nurbanu: 'Karar: Çavuş Nurbanu\'ya gitmek.', gizli: 'Karar: Selvi\'yi Sazdiş kampında saklamak.', yuzles: 'Karar: Usta Bedirhan\'la yüzleşmek.', ayril: 'Karar: kasabadan ayrılmak.', tuzla: 'Karar: kayığın izini tuzlaya doğru sürmek.', esir: 'Tuzlaya esir götürülüyorsunuz.' }[f.plan];
+  if (plan) L.push(plan);
+  return L;
+}
+
+function ipucu(g) {
+  const f = g.f, L = [];
+  if (f.selvi_duydu && !f.selvi) L.push('Fenerci Selvi üç gecedir kayıp.');
+  if (f.iz_fitil) L.push('Sönen fenerin fitili kesilmiş, camında kara bir tortu var.');
+  if (f.sumbul_bilgi) L.push('Kara tortu "ölü yağı": alevi önce mavi yakar, sonra boğar.');
+  if (f.karaoguz_duydu) L.push('Loncanın yeni yağı Tuz Beyi Karaoğuz\'dan geliyor.');
+  if (f.bedirhan_supheli && !f.kanit_defter) L.push('Usta Bedirhan bir şey saklıyor; gözü mahzen kapısında.');
+  if (f.kanit_defter) L.push('Lonca defteri: Karaoğuz loncaya "sükût bedeli" ödüyor.');
+  if (f.anahtar && !f.selvi) L.push('Çıra\'nın anahtarı Yedinci Fener\'in su kapısını açıyor.');
+  if (f.parola) L.push('Kaçakçıların parolası: "tuz ve sükût". Paralarını veren kesede tuzla damgası vardı.');
+  if (f.kamp_yolu && !f.kamp_bitti) L.push('Beşinci direğin dibindeki üç taşa üç kere vur: Yosun Ana.');
+  if (f.suskun_duydu) L.push('"Kırk fener yanarken Suskun uyur."');
+  if (f.kahya_duydu) L.push('Eski yağın tuzlaya tesliminde Kâhya Mümtaz\'ın adı geçiyor.');
+  if (f.selvi_tuzlada) L.push('Selvi tuzlaya götürüldü.');
+  else if (f.kule_kacti) L.push('Kuleden, elleri bağlı bir kadın kayıkla götürüldü.');
+  if (f.can_sesi) L.push('Batık Manastır\'ın çan kulesi sudan yükseliyor.');
+  return L;
+}
+
+function envanter(g) {
+  const f = g.f, L = [];
+  if (f.temiz_yag) L.push('Temiz fener yağı (1 şişe)');
+  if (f.anahtar) L.push('Su kapısı anahtarı');
+  if (f.yag_ornek) L.push('Kara yağ örneği');
+  if (f.kanit_defter) L.push('Lonca hesap defteri');
+  if (f.kanit_selvi) L.push('Selvi\'nin defteri');
+  if (f.kulak > 0) L.push(`Goblin kulağı × ${f.kulak}`);
+  if (f.kayik) L.push('Kaçakçı kayığı');
+  return L;
+}
+
+KF.HIKAYE = {
+  ad: 'Kırk Fenerin Borcu',
+  ilk: 'giris',
+  tanitim: 'Tek kişilik, çevrim dışı, beşinci sürümle uyumlu (5E compatible) bir rol yapma macerası. Karakterlerini sen oynarsın; dünyayı, öteki herkesi ve canavarları oyun yönetir. Zarlar gerçekten rastgeledir ve sonucu onlar belirler.\n\nBu dosya birinci oturumu içerir: Sönen Fenerler.',
+  yenilgi: 'Parti düştü ve yardıma gelecek kimse yok. Kırkfener\'in fenerleri, onları yakacak kimse kalmayana kadar birer birer sönecek.',
+  esyaAd: { iksir: 'Şifa iksiri' },
+  sahne: S, ozet, ipucu, envanter,
+  kurallar: [
+    "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    'Kurallar beşinci sürümle uyumludur (5E compatible). Her zar, hesabıyla birlikte gösterilir: "Gizlilik: d20 (7) +5 = 12, ZD 13 → başarısız".',
+    'Doğal 20 ve doğal 1 yalnız saldırı zarlarında ve ölüm kurtulma zarlarında özeldir. Yetenek kontrolünde doğal 20 yalnızca yüksek bir zardır.',
+    'Zorluk dereceleri: 5 çok kolay, 10 kolay, 15 orta, 20 zor, 25 çok zor.',
+    'Grup kontrolü: ayaktaki karakterlerin en az yarısı başarırsa grup başarır.',
+    'Zincir zırh Gizlilik kontrollerine dezavantaj verir (Savaşçı ve Ruhban).',
+    'Kısa dinlenmede Can Zarı harcanır; uzun dinlenmede bütün can puanı ve büyü yuvaları geri gelir, harcanmış Can Zarlarından toplam Can Zarı sayısının yarısı kadarı (en az 1) yenilenir.',
+    'Ölüm: 0 can puanında her tur ölüm kurtulma zarı (10 ve üstü başarı). Üç başarı stabil, üç başarısızlık ölüm. Doğal 20: 1 can puanıyla ayağa kalkış. Doğal 1: iki başarısızlık. Artan hasar azami can puanına ulaşırsa anında ölüm.',
+    'MASA KARARI · Savaş "zihin tiyatrosu" ile oynanır: mesafe ve hareket izlenmez, herkes herkese ulaşabilir. Fırsat saldırısı yalnız geri çekilirken olur.',
+    'MASA KARARI · Geri çekilme bütün parti içindir; uyanık her düşman birer saldırı yapar. Baygınlar taşınır.',
+    'MASA KARARI · Sinsi Saldırı: saldırıda avantaj varsa ya da ayakta başka bir parti üyesi varsa uygulanır.',
+    'MASA KARARI · Yakan Eller en çok üç düşmanı kapsar; alan büyüleri dostları etkilemez.',
+    'MASA KARARI · Canavar TP\'si hayattaki karakterlere eşit bölünür; öykü ödülleri yaşayan her karaktere ayrı verilir. Kaçan ya da teslim olan düşman da yenilmiş sayılır. Tehdidi dövüşmeden gideren çözüm de aynı TP\'yi verir; yalnızca yanından sıyrılmak ya da beklemek vermez.',
+    'MASA KARARI · Bütün parti aynı anda yere serilirse savaş biter: ölüm zarları atılmaz, sonucu sahne belirler (esaret, zindan ya da oyunun sonu).',
+    'MASA KARARI · Saklanmak için örtü aranmaz. Gizlenen karaktere yapılan saldırı dezavantajlıdır; düşman onu aramaya tur harcamaz.',
+    'MASA KARARI · Savaş menüsü seçilmiş aksiyonları içerir: Kurnaz Hamle burada yalnız Saklan için kullanılır; ışık, karanlıkta görüş, büyü bileşenleri ve eldeki eşya ayrıca izlenmez.',
+    'MASA KARARI · Savaş dışında 0 can puanına düşen karakter, yanında ayakta bir yoldaşı varsa stabil sayılır ve 1d4 saat sonra 1 can puanıyla uyanır.',
+    'MASA KARARI · Yol Gösterme (+1d4) yalnız tek kişinin yaptığı, vakit olan kontrollere eklenir; konuşmalara ve grup kontrollerine eklenmez. Kurulumda kapatılabilir.',
+    'MASA KARARI · Para ortak kesededir. Silah ve zırh, sınıfın hazır paketidir.',
+    'MASA KARARI · Düşmanların can puanı sabittir (ortalama). Değerleri savaş başında ve durum bloğunda açıkça görürsün.',
+    'Bu sürümde seviye sınırı 2\'dir. Karşılaşmalar parti büyüklüğüne göre ölçeklenir.',
+    'Kayıt her sahnenin başında kendiliğinden alınır. Savaşın ortasında kapatırsan, savaştan önceki sahneden devam edersin.'
+  ]
+};
+})();
+
+// Kırk Fenerin Borcu — tarayıcı arayüzü (motorun io katmanı)
+(function () {
+'use strict';
+const KF = globalThis.KF;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const akis = $('akis'), secim = $('secim'), ust = $('ust'), ozetEl = $('ozet'), durumEl = $('durum'), pencere = $('pencere');
+const ANAHTAR = 'kirkfener_kayit_v1';
+let ilkYeni = null, bellek = null, sonVeri = null;
+
+// Gerçek rastgele kaynak: işletim sisteminin kriptografik üreteci, eşit dağılım için reddetme örneklemesi
+function rnd(n) {
+  const u = new Uint32Array(1), sinir = Math.floor(4294967296 / n) * n;
+  do { crypto.getRandomValues(u); } while (u[0] >= sinir);
+  return u[0] % n;
+}
+
+function ekle(e) {
+  akis.appendChild(e);
+  if (!ilkYeni) ilkYeni = e;
+  while (akis.children.length > 500) akis.removeChild(akis.firstChild);
+}
+function kaydir() {
+  const h = ilkYeni || secim; ilkYeni = null;
+  requestAnimationFrame(() => {
+    const bosluk = ust.offsetHeight + 14;
+    const y = h.getBoundingClientRect().top + window.scrollY - bosluk;
+    const yumusak = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, y), behavior: yumusak ? 'smooth' : 'auto' });
+  });
+}
+function yankila(m) { ekle(el('div', 'blok oyuncu', m)); }
+
+const io = {
+  soyle(t, sinif) {
+    const d = el('div', 'blok ' + sinif);
+    if (sinif === 'kagit') t.split('\n').forEach((s, i) => d.appendChild(el(i === 0 ? 'h3' : 'p', null, s)));
+    else d.textContent = t;
+    ekle(d);
+  },
+  sec(soru, ops) {
+    return new Promise(res => {
+      secim.innerHTML = '';
+      if (soru) { secim.appendChild(el('p', 'soru', soru)); }
+      ops.forEach((o, i) => {
+        const m = typeof o === 'string' ? o : o.m, e = typeof o === 'string' ? null : o.e;
+        const b = el('button', 'secenek' + (o.yan ? ' yan' : '') + (m.charAt(0) === '←' ? ' geri' : ''));
+        b.type = 'button';
+        b.appendChild(el('span', null, m));
+        if (e) b.appendChild(el('small', null, e));
+        b.onclick = () => { secim.innerHTML = ''; yankila(m); res(i); };
+        secim.appendChild(b);
+      });
+      kaydir();
+    });
+  },
+  _giris(etiket, tur, varsayilan, dogrula) {
+    return new Promise(res => {
+      secim.innerHTML = '';
+      const f = el('form', 'giris');
+      f.appendChild(el('label', 'soru', etiket));
+      const i = el('input');
+      i.type = tur === 'sayi' ? 'number' : 'text';
+      if (tur === 'sayi') i.inputMode = 'numeric'; else { i.value = varsayilan || ''; i.maxLength = 4000; i.autocomplete = 'off'; }
+      const b = el('button', 'secenek', 'Tamam'); b.type = 'submit';
+      const u = el('p', 'uyari', '');
+      f.appendChild(i); f.appendChild(b); f.appendChild(u);
+      f.onsubmit = ev => {
+        ev.preventDefault();
+        const r = dogrula(i.value);
+        if (r.hata) { u.textContent = r.hata; return; }
+        secim.innerHTML = ''; yankila(String(r.yanki)); res(r.deger);
+      };
+      secim.appendChild(f);
+      kaydir();
+      setTimeout(() => i.focus(), 50);
+    });
+  },
+  sayi(etiket, min, max) {
+    return io._giris(`${etiket} [${min}–${max}]`, 'sayi', '', v => {
+      const n = Number(v);
+      if (!Number.isInteger(n) || n < min || n > max) return { hata: `${min} ile ${max} arasında bir tam sayı yaz.` };
+      return { deger: n, yanki: n };
+    });
+  },
+  metin(etiket, varsayilan) {
+    return io._giris(etiket, 'metin', varsayilan, v => ({ deger: v, yanki: v.length > 40 ? v.slice(0, 40) + '…' : (v || varsayilan || '') }));
+  },
+  temizle() { akis.innerHTML = ''; secim.innerHTML = ''; ilkYeni = null; window.scrollTo(0, 0); },
+  kaydet(json) { bellek = json; try { localStorage.setItem(ANAHTAR, json); return true; } catch (e) { return false; /* depolama kapalıysa yalnız bellekte kalır */ } },
+  yukle() { try { return localStorage.getItem(ANAHTAR) || bellek; } catch (e) { return bellek; } },
+  durum(v) {
+    if (KF.kopru) { let st = null; try { st = motor.g; } catch (e) {} KF.kopru(v, st); }
+    sonVeri = v;
+    ozetEl.innerHTML = '';
+    $('durumBtn').hidden = !v;
+    if (!v) { durumEl.hidden = true; $('durumBtn').setAttribute('aria-expanded', 'false'); return; }
+    v.parti.forEach(p => {
+      const c = el('span', 'cip' + (p.oldu ? ' oldu' : p.cp <= 0 ? ' bayg' : p.cp * 2 <= p.maxCp ? ' yarali' : ''));
+      c.appendChild(el('b', null, p.ad));
+      c.appendChild(el('span', null, p.oldu ? ' ✝' : ` ${p.cp}/${p.maxCp}`));
+      ozetEl.appendChild(c);
+    });
+    if (v.savas) ozetEl.appendChild(el('span', 'cip savas', `${v.savas.tur}. tur`));
+    durumEl.innerHTML = '';
+    const satir = (t, cls) => durumEl.appendChild(el('div', cls || null, t));
+    satir('DURUM', 'db');
+    satir(`Yer ve zaman: ${v.yer} · ${v.zaman}`);
+    v.parti.forEach(p => satir(`${p.ad} · Sv ${p.sv} · CP ${p.cp}/${p.maxCp} · ZS ${p.zs}${p.yuva ? ' · Yuva (1. sv) ' + p.yuva : ''} · Durum: ${p.durum.length ? p.durum.join(', ') : 'yok'} · TP ${p.tp}/${p.esik}`));
+    satir(`Kese: ${v.altin} altın`);
+    satir('Envanter: ' + (v.envanter.length ? v.envanter.join(', ') : 'özel bir şey yok'));
+    if (v.ipucu.length) { satir('Açık ipuçları:'); v.ipucu.forEach(i => satir('– ' + i, 'ip')); }
+    if (v.savas) {
+      satir(`SAVAŞ · ${v.savas.tur}. tur`, 'db');
+      satir('İnisiyatif sırası: ' + v.savas.sira.join(' › '));
+      v.savas.dus.forEach(e => satir(`${e.ad} · ZS ${e.zs} · CP ${e.cp}/${e.maxCp}${e.durum.length ? ' · ' + e.durum.join(', ') : ''}`));
+    }
+  }
+};
+
+// ---------- Üst çubuk ve pencereler ----------
+$('durumBtn').hidden = true;
+$('durumBtn').onclick = () => { durumEl.hidden = !durumEl.hidden; $('durumBtn').setAttribute('aria-expanded', String(!durumEl.hidden)); };
+
+function pencereAc(baslik, doldur) {
+  const g = $('pencereGovde');
+  g.innerHTML = '';
+  $('pencereBaslik').textContent = baslik;
+  doldur(g);
+  if (pencere.showModal) pencere.showModal(); else pencere.setAttribute('open', '');
+}
+$('pencereKapat').onclick = () => pencere.close();
+pencere.addEventListener('click', e => { if (e.target === pencere) pencere.close(); });
+
+try { localStorage.removeItem('kirkfener_ses_v1'); } catch (e) { /* eski ses ayarı kalmışsa temizlenir */ }
+
+$('menuBtn').onclick = () => pencereAc('Menü', g => {
+  const dugme = (t, f) => { const b = el('button', 'secenek', t); b.type = 'button'; b.onclick = f; g.appendChild(b); };
+  dugme('Karakter kâğıtları', () => pencereAc('Karakter kâğıtları', k => {
+    const st = motor.g;
+    if (!st || !st.parti.length) { k.appendChild(el('p', null, 'Henüz karakter yok.')); return; }
+    st.parti.forEach(p => { const d = el('div', 'blok kagit'); KF.kagit(p).forEach((s, i) => d.appendChild(el(i === 0 ? 'h3' : 'p', null, s))); k.appendChild(d); });
+  }));
+  dugme('Kayıt kodu (yedek al, başka cihaza taşı)', () => pencereAc('Kayıt kodu', k => {
+    const j = io.yukle();
+    if (!j) { k.appendChild(el('p', null, 'Henüz kayıt yok.')); return; }
+    k.appendChild(el('p', null, 'Bu kod son kayıt noktasını içerir. Kopyalayıp sakla; ana menüdeki "Kayıt kodu yapıştır" ile geri yüklenir.'));
+    const t = el('textarea'); t.readOnly = true; t.value = KF.kodla(j); t.rows = 6; k.appendChild(t);
+    const b = el('button', 'secenek', 'Kopyala'); b.type = 'button';
+    b.onclick = () => { t.select(); const tamam = () => { b.textContent = 'Kopyalandı'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(tamam, () => { document.execCommand('copy'); tamam(); });
+      else { document.execCommand('copy'); tamam(); } };
+    k.appendChild(b);
+  }));
+  dugme('Kurallar ve masa kararları', () => pencereAc('Kurallar ve masa kararları', k => KF.HIKAYE.kurallar.forEach(s => k.appendChild(el('p', 'kural', s)))));
+  dugme('Ana menüye dön (son kayıt noktası korunur)', () => location.reload());
+});
+
+const motor = KF.motorKur(io, rnd, KF.HIKAYE);
+motor.ana().catch(e => {
+  console.error(e);
+  io.soyle('Beklenmeyen bir hata oldu: ' + (e && e.message ? e.message : e) + '. Sayfayı yenileyip "Kaldığın yerden devam et" ile son kayıt noktasına dönebilirsin.', 'sistem hata');
+});
+})();
+
+</script>
+</body>
+</html>

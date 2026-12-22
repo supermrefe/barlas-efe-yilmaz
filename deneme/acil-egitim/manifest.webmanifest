@@ -1,0 +1,15 @@
+{
+  "name": "Acil Eğitim",
+  "short_name": "Acil Eğitim",
+  "description": "Temel yaşam desteği, triyaj ve meslek eğitimi bir arada. Eğitim simülasyonudur; gerçek acilde 112'yi ara.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf7f2",
+  "theme_color": "#0f5c57",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
