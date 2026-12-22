@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistemik Sandbox 3D | Dr. Barlas Efe Yılmaz</title><meta name="description" content="Büyülerin ve maddelerin birbirini etkilediği sistemik bir oyun.">
+<link rel="canonical" href="https://supermrefe.github.io/barlas-efe-yilmaz/proje/sistemik-sandbox/"><meta property="og:url" content="https://supermrefe.github.io/barlas-efe-yilmaz/proje/sistemik-sandbox/"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Sistemik Sandbox 3D"><meta property="og:description" content="Büyülerin ve maddelerin birbirini etkilediği sistemik bir oyun."><meta property="og:image" content="https://supermrefe.github.io/barlas-efe-yilmaz/assets/vitrin/sistemik-sandbox/9b0ff193.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d1117"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131a24'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%236ea8ff' font-family='Georgia' font-weight='700'%3EBY%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d1117;--bg2:#131a24;--kart:#182231;--kenar:#2a374b;--yazi:#e8eef7;--soluk:#a8b8d0;--vurgu:#6ea8ff;--vurgu2:#e6c48a;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--yazi);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--vurgu)}
+.sar{max-width:1040px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--kenar)}
+.nav .sar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.nav strong{font-size:15px;white-space:nowrap}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav nav a{color:var(--soluk);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--yazi);background:var(--kart)}
+a:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
+.hero{padding:88px 0 72px;background:radial-gradient(900px 400px at 85% -10%,rgba(110,168,255,.16),transparent),radial-gradient(700px 380px at 0% 0%,rgba(230,196,138,.10),transparent)}
+.hero .on{color:var(--vurgu);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;margin:0 0 10px}
+h1{font:700 clamp(2.4rem,7vw,4.4rem)/1.05 Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
+.hero p.alt{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--soluk);max-width:640px;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--vurgu);color:#08162b;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ikinci{background:transparent;color:var(--yazi);border:1px solid var(--kenar);margin-left:8px}
+section{padding:72px 0;scroll-margin-top:56px}
+section:nth-of-type(even){background:var(--bg2)}
+h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.15 Georgia,serif;margin:0 0 22px}
+h2::after{content:"";display:block;width:48px;height:3px;background:var(--vurgu);border-radius:3px;margin-top:12px}
+.lead{color:var(--soluk);margin:0 0 26px}
+.iki{display:grid;grid-template-columns:1.3fr 1fr;gap:36px}
+.iki p{margin:0 0 14px}
+.zaman{list-style:none;margin:0;padding:0;border-left:2px solid var(--kenar)}
+.zaman li{padding:0 0 18px 18px;position:relative}
+.zaman li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--vurgu)}
+.zaman b{display:block}.zaman span{color:var(--soluk);font-size:15px}
+.dil{margin-top:8px;color:var(--soluk);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}.grid>*{min-width:0}
+.is{background:var(--kart);border:1px solid var(--kenar);border-radius:var(--r);padding:20px}
+.is h3{margin:0 0 8px;font-size:1.05rem;color:var(--vurgu2)}.is p{margin:0;color:#d5dbe6;font-size:16px}
+.kart{display:flex;flex-direction:column;gap:6px;background:var(--kart);border:1px solid var(--kenar);border-radius:var(--r);padding:20px;text-decoration:none;color:var(--yazi);transition:transform .18s,border-color .18s}
+.kart{position:relative;scroll-margin-top:72px}.kart .ana{color:inherit;text-decoration:none}.kart .ana::after{content:"";position:absolute;inset:0;border-radius:var(--r)}.kart .ana:focus-visible{outline:none}.kart .ana:focus-visible::after{outline:2px solid var(--vurgu);outline-offset:2px}.kart .btn{position:relative;z-index:1}.kart .dugme{margin-top:auto;padding-top:6px;justify-content:space-between}
+.kapak{width:calc(100% + 40px);height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;margin:-20px -20px 8px;border-radius:15px 15px 0 0;background:var(--bg)}
+.kart:hover{transform:translateY(-3px);border-color:var(--vurgu)}
+.kart h3{margin:0;font-size:1.25rem}.kart p{margin:0;color:var(--soluk);font-size:15.5px}
+.etiket{font-size:13px;color:var(--vurgu);font-weight:600;letter-spacing:.03em}
+.kart.d-gelistiriliyor{border-style:dashed}.rozet{align-self:flex-start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--kenar);color:var(--soluk)}.d-yayinda .rozet,.d-deneme .rozet{color:#08162b;background:var(--vurgu);border-color:var(--vurgu)}.d-deneme .rozet{background:var(--vurgu2);border-color:var(--vurgu2)}.btn.ikincil{background:transparent;color:var(--yazi);border:1px solid var(--kenar)}.dugme{min-height:44px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}.kart .dugme:empty{display:none}.btn.kucuk{padding:8px 18px;font-size:15px}.mantik{font-size:15px!important}.mantik b{color:var(--yazi)}.atif{font-size:13.5px;color:var(--soluk);overflow-wrap:anywhere}.kart .git{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;margin-top:auto}
+.pano-kutu{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start}.pano-kutu ul{margin:0;padding-left:20px;color:var(--soluk)}.pano-kutu li{margin:0 0 8px}.kopya{background:var(--kart);border:1px solid var(--kenar);border-radius:var(--r);padding:16px}.kopya pre{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:14.5px/1.5 Consolas,"Cascadia Mono",monospace;color:var(--yazi)}.kopya button{border:0;cursor:pointer;font:inherit;font-weight:700}.kopya .durum{margin-left:10px;color:var(--soluk);font-size:14px}@media(max-width:760px){.pano-kutu{grid-template-columns:1fr}}.git{color:var(--vurgu);font-weight:600;font-size:14px}
+.gerek{background:rgba(230,196,138,.14);color:var(--vurgu2);padding:2px 8px;border-radius:6px;font-size:14px}
+.posta a{display:inline-block;padding:10px 0;min-height:44px}.skip{position:absolute;left:-999px;top:8px;background:var(--vurgu);color:#08162b;padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{left:8px}.nav nav{scroll-snap-type:x proximity}@media(max-width:760px){.nav nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}}.nav nav a{scroll-snap-align:start}.posta{font-size:clamp(1.15rem,4vw,1.8rem);font-weight:700;overflow-wrap:anywhere}
+footer{padding:30px 0 44px;color:var(--soluk);font-size:14px;border-top:1px solid var(--kenar)}
+@media(max-width:760px){.iki{grid-template-columns:1fr}.hero{padding:56px 0 48px}section{padding:52px 0}.btn.ikinci{margin:10px 0 0}.nav strong{display:none}.nav .sar{padding:0 10px}}
+.hero .sar{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}.foto{width:100%;max-width:340px;justify-self:end;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:24px;border:1px solid var(--kenar);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 6px rgba(110,168,255,.08)}
+.gb{margin-top:44px;padding-top:30px;border-top:1px solid var(--kenar);max-width:620px}.gb h3{margin:0 0 6px;font:700 1.35rem Georgia,serif}
+.gb form{display:grid;gap:8px}.gb label{font-size:15px;color:var(--soluk);margin-top:6px}
+.gb input,.gb textarea{width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--kenar);background:var(--kart);color:var(--yazi);font:inherit}
+.gb textarea{resize:vertical;min-height:130px}.gb input:focus-visible,.gb textarea:focus-visible,.gb button:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
+.gb .not{font-size:14px;color:var(--soluk);margin:4px 0}.gb button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:700}.gb button[disabled]{opacity:.6;cursor:wait}
+.gb .bot{position:absolute;left:-9999px;height:0;overflow:hidden}.gb .durum{margin:6px 0 0;font-weight:600;min-height:1.5em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ikon{width:56px;height:56px;border-radius:14px;margin-bottom:4px}
+.yayin{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px}.yayin li{background:var(--kart);border:1px solid var(--kenar);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:2px}.yayin li a{text-decoration:none;color:var(--yazi)}.yayin li a:hover b{color:var(--vurgu)}.yayin li span{color:var(--soluk);font-size:14.5px}.alt-baslik{margin:28px 0 12px;font-size:19px}.bildiri li b{font-weight:600;color:var(--yazi)}
+@media(max-width:760px){.hero .sar{grid-template-columns:1fr}.foto{justify-self:start;max-width:132px;height:auto;border-radius:18px;order:-1}.hero .sar{gap:20px}.hero .btn{margin:0 8px 8px 0}.hero{padding:28px 0 40px}}
+
+.vit{max-width:820px;margin:0 auto;padding:26px 22px 60px}.vit .geri{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px}
+.vit h1{font-size:clamp(2rem,8vw,3.2rem);margin:10px 0 6px;overflow-wrap:anywhere}.vit h2{font-size:1.35rem;margin:38px 0 14px}.vit h2::after{display:none}.vit .kisa{font-size:1.15rem;margin:14px 0}.vit .rozet{display:inline-block}
+.surum{color:var(--soluk);font-size:15px;margin:10px 0}.vit .btn{margin:6px 0}
+.galeri{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.galeri.dikey{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.galeri figure{margin:0;min-width:0}.galeri a{display:block}.galeri img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--kenar);background:var(--bg2)}
+.galeri figcaption{color:var(--soluk);font-size:14px;line-height:1.4;padding:6px 2px 4px}.yok{color:var(--soluk);border:1px dashed var(--kenar);border-radius:var(--r);padding:16px 18px}
+.buyut{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:8px;border:0;background:rgba(5,8,12,.96);color:var(--yazi);text-align:center}.buyut[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.buyut img{max-width:100%;max-height:calc(100dvh - 150px);min-height:0;border-radius:10px;touch-action:pan-y pinch-zoom}.buyut p{margin:0;font-size:15px}.buyut button{min-width:56px;min-height:48px;border-radius:999px;border:1px solid var(--kenar);background:var(--kart);color:var(--yazi);font-size:22px;cursor:pointer;margin:0 6px}.buyut .kapat{align-self:flex-end}.buyut button:focus-visible{outline:2px solid var(--vurgu)}
+.sonraki{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid var(--kenar)}.sonraki a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+</style></head><body><main class="vit d-gelistiriliyor">
+<a class="geri" href="../../#yz-sistemik-sandbox">← Bütün projeler</a>
+<h1>Sistemik Sandbox 3D</h1><span class="rozet">Geliştiriliyor · v0.17</span>
+<p class="kisa">Büyülerin ve maddelerin birbirini etkilediği sistemik bir oyun.</p>
+<p class="surum">Son sürüm 0.17 · son güncelleme 22.12.2026</p>
+<h2>Görüntüler</h2>
+<div class="galeri"><figure><a href="../../assets/vitrin/sistemik-sandbox/9b0ff193.jpg" aria-label="Büyüt: Su dalgası yanan yağa doğru"><img src="../../assets/vitrin/sistemik-sandbox/9b0ff193.jpg" alt="Su dalgası yanan yağa doğru" width="1080" height="608"></a><figcaption>Su dalgası yanan yağa doğru</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/87861595.jpg" aria-label="Büyüt: Elektrik verilmiş kanal"><img src="../../assets/vitrin/sistemik-sandbox/87861595.jpg" alt="Elektrik verilmiş kanal" width="1080" height="608"></a><figcaption>Elektrik verilmiş kanal</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/204f8e4a.jpg" aria-label="Büyüt: Dondurulan sudan köprü"><img src="../../assets/vitrin/sistemik-sandbox/204f8e4a.jpg" alt="Dondurulan sudan köprü" width="1080" height="608" loading="lazy"></a><figcaption>Dondurulan sudan köprü</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/a2d5633e.jpg" aria-label="Büyüt: Su birikintisinin kıyısında yangın"><img src="../../assets/vitrin/sistemik-sandbox/a2d5633e.jpg" alt="Su birikintisinin kıyısında yangın" width="1080" height="608" loading="lazy"></a><figcaption>Su birikintisinin kıyısında yangın</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/7abf1889.jpg" aria-label="Büyüt: Yakıt deposunun girişi"><img src="../../assets/vitrin/sistemik-sandbox/7abf1889.jpg" alt="Yakıt deposunun girişi" width="1080" height="608" loading="lazy"></a><figcaption>Yakıt deposunun girişi</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/f15d965d.jpg" aria-label="Büyüt: Pompa evi"><img src="../../assets/vitrin/sistemik-sandbox/f15d965d.jpg" alt="Pompa evi" width="1080" height="608" loading="lazy"></a><figcaption>Pompa evi</figcaption></figure></div>
+<h2>Nedir?</h2><p>İlk sürüm Godot ile iki boyutlu bir prototip olarak yazıldı. Şimdi Unreal Engine 5 ile üç boyutlu olarak yeniden yapılıyor.</p><p>Geliştirme sürüyor; henüz yayında değil.</p><p><b>Nasıl çalışır:</b> Maddeler ve büyüler belirli kurallara göre birbirine tepki verir (ör. su elektriği iletir, donan su köprü olur, kıvılcım yağı tutuşturur); çözümü oyuncu kendi bulur.</p>
+<dialog class="buyut" aria-label="Büyütülmüş görüntü"><button type="button" class="kapat" aria-label="Kapat">×</button><img alt=""><p aria-live="polite"></p><div><button type="button" data-y="-1" aria-label="Önceki görüntü">←</button><button type="button" data-y="1" aria-label="Sonraki görüntü">→</button></div></dialog>
+<script>(function(){var d=document.querySelector('.buyut'),a=[].slice.call(document.querySelectorAll('.galeri a')),n=0;if(!d||!d.showModal)return;var im=d.querySelector('img'),p=d.querySelector('p');
+function g(i){n=(i+a.length)%a.length;var k=a[n].querySelector('img');im.src=a[n].href;im.alt=k.alt;p.textContent=k.alt+' · '+(n+1)+'/'+a.length}
+a.forEach(function(x,i){x.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();g(i);d.showModal()})});
+d.querySelectorAll('[data-y]').forEach(function(b){b.addEventListener('click',function(){g(n+ +b.getAttribute('data-y'))})});d.querySelector('.kapat').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')g(n-1);if(e.key==='ArrowRight')g(n+1)});var x0=null;im.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});im.addEventListener('touchend',function(e){if(x0===null)return;var f=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(f)>50)g(n+(f<0?1:-1))})})();</script>
+<nav class="sonraki" aria-label="Projeler"><a href="../../#yazilimlar">← Bütün projeler</a><a href="../killhop-3d/">Sıradaki: KILLHOP 3D →</a></nav>
+</main></body></html>

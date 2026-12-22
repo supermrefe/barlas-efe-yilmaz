@@ -1,7 +1,7 @@
 // Offline cache (GDD §16). The build (vite.config.ts → precache) replaces CACHE_VERSION with the package
 // version and a hash of the built files, so old clinical content is never served after an update, and
 // writes precache.json: every built file, cached at install so the app and the scene work offline (UI-06).
-const CACHE_VERSION = "bhk-v0.5.2-8dbbb1792b";
+const CACHE_VERSION = "bhk-v0.5.2-1cc9e32593";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 /** Only this app's caches are ours to delete (another app on the same origin keeps its own; A-05). */
