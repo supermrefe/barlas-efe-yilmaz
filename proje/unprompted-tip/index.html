@@ -14,7 +14,7 @@ a{color:var(--vurgu)}
 header.nav{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--kenar)}
 .nav .sar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .nav strong{font-size:15px;white-space:nowrap}
-.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}.nav .dil-dugme{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--vurgu);border-radius:99px;font-size:14px;font-weight:650;text-decoration:none}
 .nav nav a{color:var(--soluk);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .nav nav a:hover,.nav nav a:focus-visible{color:var(--yazi);background:var(--kart)}
 a:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
@@ -187,7 +187,7 @@ html:not(.tekerlek) .sahne:not(.sinema) .gorsel{animation:gir linear both;animat
 :is(.genis,.sinema) .gorsel{margin:22px -18px 0}.cam{border-radius:0;border-width:1px 0}.telefon-gibi{padding:0 12px}.telefon-gibi .cam{border-radius:26px;border:7px solid #22384b}.yan-tel{right:4%;width:20%;bottom:-19%;border-width:3px;border-radius:12px}.serit-kap{padding:0 14px}.serit{max-width:100%}.serit a{width:78px}.ekran:has(.yan-tel)+.serit-kap{justify-content:flex-start;padding-right:28%}.ekran:has(.yan-tel)+.serit-kap .alt-yazi{text-align:left}
 .oyun{display:none}.hap svg{width:62px;margin:0}.hap .ad{min-width:0;max-width:27vw}.hap a{padding:0 13px}
 }
-/* ilk ekran: fotoğraf önde, üç proje ekranı (Acil Eğitim, EarMap, Hanasō) yelpaze gibi arkasından açılır */
+/* ilk ekran: fotoğraf önde, üç proje ekranı (Acil Eğitim, Hopidik, Hanasō) yelpaze gibi arkasından açılır */
 .ac-hero{--ac:.74;--mx:0;--my:0;--cik:0;padding:0;overflow-x:clip}.ac-ic{position:relative;display:grid;align-items:center;min-height:min(780px,calc(100svh - 56px));padding:30px 0 84px}
 .hero.ac-hero .sar{width:100%;max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .ac-deste{position:relative;height:min(560px,calc(100svh - 200px));perspective:1400px;--fw:min(300px,24vw)}

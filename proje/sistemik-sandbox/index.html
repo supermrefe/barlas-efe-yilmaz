@@ -14,7 +14,7 @@ a{color:var(--vurgu)}
 header.nav{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--kenar)}
 .nav .sar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .nav strong{font-size:15px;white-space:nowrap}
-.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}.nav .dil-dugme{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--vurgu);border-radius:99px;font-size:14px;font-weight:650;text-decoration:none}
 .nav nav a{color:var(--soluk);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .nav nav a:hover,.nav nav a:focus-visible{color:var(--yazi);background:var(--kart)}
 a:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
@@ -187,7 +187,7 @@ html:not(.tekerlek) .sahne:not(.sinema) .gorsel{animation:gir linear both;animat
 :is(.genis,.sinema) .gorsel{margin:22px -18px 0}.cam{border-radius:0;border-width:1px 0}.telefon-gibi{padding:0 12px}.telefon-gibi .cam{border-radius:26px;border:7px solid #22384b}.yan-tel{right:4%;width:20%;bottom:-19%;border-width:3px;border-radius:12px}.serit-kap{padding:0 14px}.serit{max-width:100%}.serit a{width:78px}.ekran:has(.yan-tel)+.serit-kap{justify-content:flex-start;padding-right:28%}.ekran:has(.yan-tel)+.serit-kap .alt-yazi{text-align:left}
 .oyun{display:none}.hap svg{width:62px;margin:0}.hap .ad{min-width:0;max-width:27vw}.hap a{padding:0 13px}
 }
-/* ilk ekran: fotoğraf önde, üç proje ekranı (Acil Eğitim, EarMap, Hanasō) yelpaze gibi arkasından açılır */
+/* ilk ekran: fotoğraf önde, üç proje ekranı (Acil Eğitim, Hopidik, Hanasō) yelpaze gibi arkasından açılır */
 .ac-hero{--ac:.74;--mx:0;--my:0;--cik:0;padding:0;overflow-x:clip}.ac-ic{position:relative;display:grid;align-items:center;min-height:min(780px,calc(100svh - 56px));padding:30px 0 84px}
 .hero.ac-hero .sar{width:100%;max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .ac-deste{position:relative;height:min(560px,calc(100svh - 200px));perspective:1400px;--fw:min(300px,24vw)}
@@ -244,14 +244,14 @@ header.nav{background:#fcf9f6;backdrop-filter:none}h2::after{height:4px}section+
 .ac-hero a:focus-visible{outline-color:#fff}.ac-hero .kk{border-color:#886670;box-shadow:0 22px 54px rgba(0,0,0,.34)}.ac-hero .kk span{background:#e6bfae;color:#1d111b}.hero .ac-deste .foto{border-color:#fff;box-shadow:0 26px 60px rgba(0,0,0,.4)}.ac-hero .ac-nabiz path{stroke:#e6bfae}
 .tablo{background:#fff;border-color:#e0d5d5}.nokta i.su{background:#4a1726}.gerek{background:#f5e8e0;color:#1d111b}.hk-sahne svg{background:#fff;border-color:#e0d5d5}
 .sahne:has(.karanlik),section#iletisim,footer{--bg:#4a1726;--bg2:#4a1726;--kart:#572735;--kenar:#886670;--yazi:#fff;--soluk:#e6dfe1;--acik:#e6bfae;--vurgu:#fff;--vurgu2:#fff;color:#fff;background:#4a1726}.sahne:has(.karanlik)::before{background:none}.sahne:has(.karanlik) .kunye{justify-content:center}.sahne:has(.karanlik) .karanlik{color:#e6bfae}.telefon-gibi .cam,.yan-tel{border-color:#1d111b}
-</style></head><body><main class="vit d-gelistiriliyor">
+</style></head><body><main class="vit d-durdu">
 <a class="geri" href="../../#yz-sistemik-sandbox">← Bütün projeler</a>
-<h1>Sistemik Sandbox 3D</h1><span class="rozet">Geliştiriliyor · v0.18</span>
+<h1>Sistemik Sandbox 3D</h1><span class="rozet">Geliştirme durdu · v0.18</span>
 <p class="kisa">Su elektriği iletir, donan su köprü olur, kıvılcım yağı tutuşturur. Çözümü sen bulursun.</p>
 <p class="surum">Son sürüm 0.18 · son güncelleme 23.12.2026</p>
 <h2>Görüntüler</h2>
 <div class="galeri"><figure><a href="../../assets/vitrin/sistemik-sandbox/9b0ff193.jpg" aria-label="Büyüt: Su dalgası yanan yağa doğru"><img src="../../assets/vitrin/sistemik-sandbox/9b0ff193.jpg" alt="Su dalgası yanan yağa doğru" width="1280" height="720"></a><figcaption>Su dalgası yanan yağa doğru</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/87861595.jpg" aria-label="Büyüt: Elektrik verilmiş kanal"><img src="../../assets/vitrin/sistemik-sandbox/87861595.jpg" alt="Elektrik verilmiş kanal" width="1280" height="720"></a><figcaption>Elektrik verilmiş kanal</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/204f8e4a.jpg" aria-label="Büyüt: Dondurulan sudan köprü"><img src="../../assets/vitrin/sistemik-sandbox/204f8e4a.jpg" alt="Dondurulan sudan köprü" width="1280" height="720" loading="lazy"></a><figcaption>Dondurulan sudan köprü</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/a2d5633e.jpg" aria-label="Büyüt: Su birikintisinin kıyısında yangın"><img src="../../assets/vitrin/sistemik-sandbox/a2d5633e.jpg" alt="Su birikintisinin kıyısında yangın" width="1280" height="720" loading="lazy"></a><figcaption>Su birikintisinin kıyısında yangın</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/7abf1889.jpg" aria-label="Büyüt: Yakıt deposunun girişi"><img src="../../assets/vitrin/sistemik-sandbox/7abf1889.jpg" alt="Yakıt deposunun girişi" width="1280" height="720" loading="lazy"></a><figcaption>Yakıt deposunun girişi</figcaption></figure><figure><a href="../../assets/vitrin/sistemik-sandbox/f15d965d.jpg" aria-label="Büyüt: Pompa evi"><img src="../../assets/vitrin/sistemik-sandbox/f15d965d.jpg" alt="Pompa evi" width="1280" height="720" loading="lazy"></a><figcaption>Pompa evi</figcaption></figure></div>
-<h2>Nedir?</h2><p>İlk sürüm Godot ile iki boyutlu bir prototip olarak yazıldı. Şimdi Unreal Engine 5 ile üç boyutlu olarak yeniden yapılıyor.</p><p>Geliştirme sürüyor; henüz yayında değil.</p><p><b>Nasıl çalışır:</b> Maddeler ve büyüler belirli kurallara göre birbirine tepki verir (ör. su elektriği iletir, donan su köprü olur, kıvılcım yağı tutuşturur); çözümü oyuncu kendi bulur.</p>
+<h2>Nedir?</h2><p>İlk sürüm Godot ile iki boyutlu yazıldı; geliştirme o sürümle sürüyor.</p><p>Buradaki üç boyutlu Unreal Engine 5 denemesi durduruldu; görüntüler o denemeden.</p><p><b>Nasıl çalışır:</b> Maddeler ve büyüler belirli kurallara göre birbirine tepki verir (ör. su elektriği iletir, donan su köprü olur, kıvılcım yağı tutuşturur); çözümü oyuncu kendi bulur.</p>
 <dialog class="buyut" aria-label="Büyütülmüş görüntü"><button type="button" class="kapat" aria-label="Kapat">×</button><img alt=""><p aria-live="polite"></p><div><button type="button" data-y="-1" aria-label="Önceki görüntü">←</button><button type="button" data-y="1" aria-label="Sonraki görüntü">→</button></div></dialog>
 <script>(function(){var d=document.querySelector('.buyut'),a=[].slice.call(document.querySelectorAll('.galeri a')),n=0;if(!d||!d.showModal)return;var im=d.querySelector('img'),p=d.querySelector('p');
 function g(i){n=(i+a.length)%a.length;var k=a[n].querySelector('img');im.src=a[n].href;im.alt=k.alt;p.textContent=k.alt+' · '+(n+1)+'/'+a.length}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Korsan | Dr. Barlas Efe Yılmaz</title><meta name="description" content="Aynı günü tekrar tekrar yaşayan bir korsan: her belayı ezberleyip silaha çevirir.">
-<link rel="canonical" href="https://supermrefe.github.io/barlas-efe-yilmaz/proje/korsan/"><meta property="og:url" content="https://supermrefe.github.io/barlas-efe-yilmaz/proje/korsan/"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Korsan"><meta property="og:description" content="Aynı günü tekrar tekrar yaşayan bir korsan: her belayı ezberleyip silaha çevirir."><meta property="og:image" content="https://supermrefe.github.io/barlas-efe-yilmaz/assets/korsan/1.jpg">
+<title>Korsan | Dr. Barlas Efe Yılmaz</title><meta name="description" content="Yakın dövüş, kanca ve deniz savaşı olan bir korsan aksiyon oyunu.">
+<link rel="canonical" href="https://supermrefe.github.io/barlas-efe-yilmaz/proje/korsan/"><meta property="og:url" content="https://supermrefe.github.io/barlas-efe-yilmaz/proje/korsan/"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Korsan"><meta property="og:description" content="Yakın dövüş, kanca ve deniz savaşı olan bir korsan aksiyon oyunu."><meta property="og:image" content="https://supermrefe.github.io/barlas-efe-yilmaz/assets/korsan/1.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#4a1726"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e6bfae'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%234a1726' font-family='Georgia' font-weight='700'%3EBY%3C/text%3E%3C/svg%3E">
 <style>
 /* palet: beyaz + krem zemin, açık mavi süs (--acik), yazı ve düğmede aynı mavinin koyusu (--vurgu) */
@@ -14,7 +14,7 @@ a{color:var(--vurgu)}
 header.nav{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--kenar)}
 .nav .sar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .nav strong{font-size:15px;white-space:nowrap}
-.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}.nav .dil-dugme{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--vurgu);border-radius:99px;font-size:14px;font-weight:650;text-decoration:none}
 .nav nav a{color:var(--soluk);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
 .nav nav a:hover,.nav nav a:focus-visible{color:var(--yazi);background:var(--kart)}
 a:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
@@ -187,7 +187,7 @@ html:not(.tekerlek) .sahne:not(.sinema) .gorsel{animation:gir linear both;animat
 :is(.genis,.sinema) .gorsel{margin:22px -18px 0}.cam{border-radius:0;border-width:1px 0}.telefon-gibi{padding:0 12px}.telefon-gibi .cam{border-radius:26px;border:7px solid #22384b}.yan-tel{right:4%;width:20%;bottom:-19%;border-width:3px;border-radius:12px}.serit-kap{padding:0 14px}.serit{max-width:100%}.serit a{width:78px}.ekran:has(.yan-tel)+.serit-kap{justify-content:flex-start;padding-right:28%}.ekran:has(.yan-tel)+.serit-kap .alt-yazi{text-align:left}
 .oyun{display:none}.hap svg{width:62px;margin:0}.hap .ad{min-width:0;max-width:27vw}.hap a{padding:0 13px}
 }
-/* ilk ekran: fotoğraf önde, üç proje ekranı (Acil Eğitim, EarMap, Hanasō) yelpaze gibi arkasından açılır */
+/* ilk ekran: fotoğraf önde, üç proje ekranı (Acil Eğitim, Hopidik, Hanasō) yelpaze gibi arkasından açılır */
 .ac-hero{--ac:.74;--mx:0;--my:0;--cik:0;padding:0;overflow-x:clip}.ac-ic{position:relative;display:grid;align-items:center;min-height:min(780px,calc(100svh - 56px));padding:30px 0 84px}
 .hero.ac-hero .sar{width:100%;max-width:1240px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .ac-deste{position:relative;height:min(560px,calc(100svh - 200px));perspective:1400px;--fw:min(300px,24vw)}
@@ -247,11 +247,11 @@ header.nav{background:#fcf9f6;backdrop-filter:none}h2::after{height:4px}section+
 </style></head><body><main class="vit d-gelistiriliyor">
 <a class="geri" href="../../#yz-korsan">← Bütün projeler</a>
 <h1>Korsan</h1><span class="rozet">Geliştiriliyor</span>
-<p class="kisa">Aynı günü tekrar tekrar yaşayan bir korsan: her belayı ezberleyip silaha çevirir.</p>
+<p class="kisa">Yakın dövüş, kanca ve deniz savaşı olan bir korsan aksiyon oyunu.</p>
 <p class="surum">Son güncelleme 25.12.2026</p>
 <h2>Görüntüler</h2>
 <div class="galeri"><figure><a href="../../assets/korsan/1.jpg" aria-label="Büyüt: Şafakta dümen başında"><img src="../../assets/korsan/1.jpg" alt="Şafakta dümen başında" width="960" height="540"></a><figcaption>Şafakta dümen başında</figcaption></figure><figure><a href="../../assets/korsan/2.jpg" aria-label="Büyüt: Açık denizde, köpüğün önünde"><img src="../../assets/korsan/2.jpg" alt="Açık denizde, köpüğün önünde" width="960" height="540"></a><figcaption>Açık denizde, köpüğün önünde</figcaption></figure><figure><a href="../../assets/korsan/3.jpg" aria-label="Büyüt: Fırtınada dalga bordadan sıçrıyor"><img src="../../assets/korsan/3.jpg" alt="Fırtınada dalga bordadan sıçrıyor" width="960" height="540" loading="lazy"></a><figcaption>Fırtınada dalga bordadan sıçrıyor</figcaption></figure><figure><a href="../../assets/korsan/4.jpg" aria-label="Büyüt: Kızıl gün batımına doğru"><img src="../../assets/korsan/4.jpg" alt="Kızıl gün batımına doğru" width="960" height="540" loading="lazy"></a><figcaption>Kızıl gün batımına doğru</figcaption></figure></div>
-<h2>Nedir?</h2><p>&quot;Korsan&quot; çalışma adıdır. Şu an tek bir günü denenebilir hâlde.</p><p>Bilgisayar oyunudur, tarayıcıda çalışmaz. Geliştirme sürüyor; henüz yayında değil.</p><p><b>Nasıl çalışır:</b> Şafakta dolaşırsın, çan günü başlatır. Günü yaşar, olanları öğrenir, bir sonraki denemede bildiğini kullanırsın.</p>
+<h2>Nedir?</h2><p>&quot;Korsan&quot; çalışma adıdır.</p><p>Bilgisayar oyunudur, tarayıcıda çalışmaz. Geliştirme sürüyor; henüz yayında değil.</p><p><b>Nasıl çalışır:</b> Adalarda dövüşür, kancayla tırmanır, gemiyle savaşırsın.</p>
 <dialog class="buyut" aria-label="Büyütülmüş görüntü"><button type="button" class="kapat" aria-label="Kapat">×</button><img alt=""><p aria-live="polite"></p><div><button type="button" data-y="-1" aria-label="Önceki görüntü">←</button><button type="button" data-y="1" aria-label="Sonraki görüntü">→</button></div></dialog>
 <script>(function(){var d=document.querySelector('.buyut'),a=[].slice.call(document.querySelectorAll('.galeri a')),n=0;if(!d||!d.showModal)return;var im=d.querySelector('img'),p=d.querySelector('p');
 function g(i){n=(i+a.length)%a.length;var k=a[n].querySelector('img');im.src=a[n].href;im.alt=k.alt;p.textContent=k.alt+' · '+(n+1)+'/'+a.length}
